@@ -1,0 +1,3846 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Armazém Home Center — App de Relacionamento &amp; Clube PRO (Demonstração)</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171714'/%3E%3Cpath d='M32 8 58 51H6L32 8Zm0 18-10 18h20L32 26Z' fill='%23ff7e00' fill-rule='evenodd'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --orange: #ff7e00;
+      --orange-dark: #d96600;
+      --orange-soft: #fff2e2;
+      --orange-border: #ffd5a8;
+      --ink: #181917;
+      --ink-2: #2d2e2a;
+      --muted: #6c6d66;
+      --paper: #f6f5f2;
+      --line: #e7e6e1;
+      --white: #ffffff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --gold: #d97706;
+      --gold-soft: #fef3c7;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 4px 20px rgba(24, 25, 23, 0.06);
+      --shadow-lg: 0 24px 64px rgba(15, 16, 14, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #141513;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* =========================================================================
+     BARRA SUPERIOR DO APRESENTADOR (MODO MOBILE APP vs PAINEL WEB ADMIN)
+     ========================================================================= */
+    .presenter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: #171714;
+      border-top: 3px solid var(--orange);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      color: #fff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .presenter-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .presenter-brand h1 {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .presenter-brand span {
+      display: block;
+      font-size: 11px;
+      color: #a5a69f;
+      font-weight: 500;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 4px;
+    }
+
+    .mode-tab {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #c7c8c0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .mode-tab:hover {
+      color: #fff;
+    }
+
+    .mode-tab.active {
+      background: var(--orange);
+      color: #171714;
+      box-shadow: 0 4px 14px rgba(255, 126, 0, 0.35);
+    }
+
+    .presenter-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .demo-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 126, 0, 0.16);
+      color: #ffb15e;
+      border: 1px solid rgba(255, 126, 0, 0.35);
+    }
+
+    .btn-sim-push {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.16s ease;
+    }
+
+    .btn-sim-push:hover {
+      background: rgba(255, 126, 0, 0.24);
+      border-color: var(--orange);
+    }
+
+    /* =========================================================================
+     PALCO DE APRESENTAÇÃO MOBILE (CELULAR + ROTEIRO LATERAL NO DESKTOP)
+     ========================================================================= */
+    .stage-mobile {
+      min-height: calc(100vh - 60px);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255, 126, 0, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(255, 126, 0, 0.10), transparent 44%),
+        #141513;
+      padding: 26px 24px 36px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 34px;
+    }
+
+    .pitch-panel {
+      width: 390px;
+      color: #f3f3ef;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .pitch-card {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .pitch-eyebrow {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .pitch-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .pitch-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #b7b8b0;
+    }
+
+    .pitch-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+      color: #e4e4de;
+    }
+
+    .pillar-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 126, 0, 0.16);
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .flow-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .flow-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f3f3ef;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .flow-btn:hover {
+      background: rgba(255, 126, 0, 0.16);
+      border-color: rgba(255, 126, 0, 0.5);
+      transform: translateX(3px);
+    }
+
+    .flow-btn small {
+      display: block;
+      font-size: 11px;
+      color: #9e9f98;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .role-toggle-box {
+      display: flex;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #a9aaa2;
+      transition: all 0.15s;
+    }
+
+    .role-btn.active {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+     MOLDURA REALISTA DO SMARTPHONE (APP MOBILE)
+     ========================================================================= */
+    .phone-frame {
+      width: 396px;
+      height: 812px;
+      background: #0d0e0c;
+      border-radius: 44px;
+      padding: 11px;
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 0 0 2px #2b2c28;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: var(--paper);
+      border-radius: 34px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Barra de status iOS/Android */
+    .phone-statusbar {
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 20px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .phone-notch {
+      position: absolute;
+      left: 50%;
+      top: 6px;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 22px;
+      background: #0d0e0c;
+      border-radius: 999px;
+    }
+
+    /* Push Notification Banner Simulado dentro do celular */
+    .push-banner {
+      position: absolute;
+      top: 38px;
+      left: 12px;
+      right: 12px;
+      z-index: 600;
+      background: rgba(24, 25, 23, 0.96);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 126, 0, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      transform: translateY(-140%);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .push-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .push-banner-content b {
+      font-size: 12.5px;
+      display: block;
+      color: #ffb366;
+    }
+
+    .push-banner-content p {
+      font-size: 12px;
+      color: #ecece6;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .push-banner-content small {
+      font-size: 10px;
+      color: #9a9b94;
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* Área rolável do app */
+    .app-viewport {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding-bottom: 18px;
+    }
+
+    .app-viewport::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .app-viewport::-webkit-scrollbar-thumb {
+      background: rgba(24, 25, 23, 0.16);
+      border-radius: 99px;
+    }
+
+    /* Header interno do App */
+    .app-header {
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 16px 16px;
+      border-bottom: 3px solid var(--orange);
+    }
+
+    .app-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-greeting small {
+      font-size: 11px;
+      color: #b4b5ad;
+      display: block;
+    }
+
+    .app-greeting h2 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 1px;
+    }
+
+    .app-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.15s;
+    }
+
+    .app-icon-btn:hover {
+      background: rgba(255, 126, 0, 0.25);
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #171714;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sub-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .back-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .sub-header h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Navegação Inferior (5 Abas do Briefing) */
+    .bottom-nav {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      padding: 6px 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      flex-shrink: 0;
+      z-index: 50;
+    }
+
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 11px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .bnav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+    }
+
+    .bnav-btn.active {
+      color: var(--orange-dark);
+      background: var(--orange-soft);
+    }
+
+    .bnav-btn.active svg {
+      stroke: var(--orange);
+    }
+
+    /* =========================================================================
+     COMPONENTES INTERNOS DO APP MOBILE
+     ========================================================================= */
+    .app-pad {
+      padding: 14px 16px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 10px;
+    }
+
+    .sec-head h3 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--orange-dark);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1b1c19 0%, #2c231a 55%, #4a2807 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(24, 25, 23, 0.18);
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 126, 0, 0.42), transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--orange);
+      color: #171714;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner h4 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 5px;
+      max-width: 88%;
+    }
+
+    .hero-banner p {
+      font-size: 12px;
+      color: #d5d6ce;
+      line-height: 1.4;
+      max-width: 85%;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffb15e;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .quick-tile {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.14s, border-color 0.14s;
+    }
+
+    .quick-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--orange);
+    }
+
+    .quick-tile-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .quick-tile span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Cartão Resumo do Clube na Home */
+    .club-mini {
+      background: linear-gradient(135deg, #1a1b18, #2a261f);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 190, 92, 0.25);
+    }
+
+    .club-mini-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #fbbf24;
+      letter-spacing: 0.05em;
+    }
+
+    .club-mini-pts {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+
+    .club-mini-sub {
+      font-size: 11px;
+      color: #bdbeb6;
+    }
+
+    /* Busca & Chips */
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input-wrap input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      background: transparent;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 4px;
+      scrollbar-width: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mini-select {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    /* Card de Profissional */
+    .pro-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+      position: relative;
+    }
+
+    .pro-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-1px);
+    }
+
+    .pro-card.sponsored {
+      border-color: var(--orange-border);
+      background: linear-gradient(180deg, #fffaf3, #fff);
+    }
+
+    .pro-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pro-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pro-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pro-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .badge-sponsored {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      border: 1px solid var(--orange-border);
+    }
+
+    .badge-avail {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-busy {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--paper);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .pro-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pro-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rating-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rating-pill small {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Botões Padrão do App */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #171714;
+    }
+
+    .btn-primary:hover {
+      background: #eb7300;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: #2c2d29;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-outline:hover {
+      background: var(--paper);
+    }
+
+    .btn-green {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Galeria de Obras (Canvas thumbnails) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .gallery-tile {
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      position: relative;
+      aspect-ratio: 4/3;
+      background: #1f201d;
+    }
+
+    .gallery-tile canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 4px 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+    }
+
+    /* Cartão Canvas do Clube */
+    .club-canvas-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(24, 25, 23, 0.24);
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .club-canvas-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tier-pill {
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .tier-pill.current {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      box-shadow: 0 0 0 2px rgba(255, 126, 0, 0.18);
+    }
+
+    .tier-pill small {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Recompensas e Ofertas */
+    .offer-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--orange);
+    }
+
+    .offer-visual {
+      height: 108px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      color: #fff;
+    }
+
+    .offer-visual canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .offer-visual-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .offer-body {
+      padding: 12px 14px;
+    }
+
+    .price-old {
+      font-size: 11.5px;
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .price-new {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .price-new span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Formulários */
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--orange);
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+    }
+
+    .toggle-row:last-child {
+      border-bottom: none;
+    }
+
+    .switch {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: #d2d3cb;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.18s;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.18s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch.on {
+      background: var(--orange);
+    }
+
+    .switch.on::after {
+      transform: translateX(18px);
+    }
+
+    /* Modal interno do celular */
+    .app-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 21, 19, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 500;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .app-modal-backdrop.open {
+      display: flex;
+    }
+
+    .app-modal-sheet {
+      width: 100%;
+      max-height: 86%;
+      background: var(--white);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 18px 22px;
+      overflow-y: auto;
+      animation: slideUp 0.24s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .app-toast {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 74px;
+      z-index: 650;
+      background: var(--ink);
+      color: #fff;
+      border-left: 4px solid var(--orange);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .app-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+     PAINEL ADMINISTRATIVO WEB (MODO DESKTOP DA LOJA)
+     ========================================================================= */
+    .stage-admin {
+      display: none;
+      min-height: calc(100vh - 60px);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .stage-admin.active {
+      display: block;
+    }
+
+    .admin-layout {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .admin-sidebar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 80px;
+    }
+
+    .admin-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      transition: all 0.15s;
+    }
+
+    .admin-nav-btn:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .admin-nav-btn.active {
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+    }
+
+    .admin-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #171714;
+    }
+
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .admin-kpi {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .admin-kpi small {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
+    }
+
+    .admin-kpi strong {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      display: block;
+      margin: 4px 0 2px;
+    }
+
+    .admin-kpi span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .admin-charts-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .admin-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .admin-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .admin-card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .admin-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .admin-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .st-approved {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .st-pending {
+      background: var(--gold-soft);
+      color: #b45309;
+    }
+
+    .push-preview-box {
+      background: linear-gradient(145deg, #1b1c19, #2c2d29);
+      border-radius: 16px;
+      padding: 18px;
+      color: #fff;
+    }
+
+    .admin-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 950;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid rgba(255, 126, 0, 0.55);
+      border-left: 4px solid var(--orange);
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      max-width: 390px;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .admin-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================================
+     RESPONSIVO (NO CELULAR REAL, O APP OCUPA A TELA TODA SEM MOLDURA!)
+     ========================================================================= */
+    @media (max-width: 980px) {
+      .pitch-panel {
+        display: none;
+      }
+
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-sidebar {
+        position: static;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+      }
+
+      .admin-nav-btn {
+        width: auto;
+        white-space: nowrap;
+      }
+
+      .admin-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .admin-charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .presenter-bar {
+        padding: 8px 12px;
+      }
+
+      .demo-pill,
+      .btn-sim-push {
+        display: none;
+      }
+
+      .stage-mobile {
+        padding: 0;
+        min-height: calc(100vh - 54px);
+        background: var(--paper);
+      }
+
+      .phone-frame {
+        width: 100%;
+        height: calc(100vh - 54px);
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .phone-screen {
+        border-radius: 0;
+      }
+
+      .phone-statusbar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================================
+     BARRA SUPERIOR DO APRESENTADOR (ALTERNA APP MOBILE <-> PAINEL ADMIN)
+     ========================================================================= -->
+  <header class="presenter-bar">
+    <div class="presenter-brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="12" fill="#232420" />
+        <path d="M32 8 58 51H6L32 8Zm0 18-10 18h20L32 26Z" fill="#ff7e00" fill-rule="evenodd" />
+      </svg>
+      <div>
+        <h1>Armazém Home Center <span style="display:inline;color:var(--orange);font-weight:800;">App</span></h1>
+        <span>Proposta Interativa • Clube PRO + Catálogo de Profissionais + Ofertas</span>
+      </div>
+    </div>
+
+    <div class="mode-tabs" role="tablist">
+      <button type="button" class="mode-tab active" id="modeBtnMobile" onclick="App.setPresenterMode('mobile')">
+        📱 App Mobile (Cliente / Profissional)
+      </button>
+      <button type="button" class="mode-tab" id="modeBtnAdmin" onclick="App.setPresenterMode('admin')">
+        🖥️ Painel Web da Loja (Admin)
+      </button>
+    </div>
+
+    <div class="presenter-actions">
+      <button type="button" class="btn-sim-push"
+        onclick="App.triggerSimulatedPush('🔥 Oferta Relâmpago Armazém!', 'Semana do Cimento: CP-II 50kg por R$ 31,90 + Pontos em Dobro hoje!', 'offer', 1)">
+        🔔 Simular Push no Celular
+      </button>
+      <span class="demo-pill">Protótipo Visual • Dados Simulados</span>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+     MODO 1: APP MOBILE + ROTEIRO INTERATIVO DE APRESENTAÇÃO
+     ========================================================================= -->
+  <section class="stage-mobile" id="stageMobile">
+
+    <!-- Roteiro Lateral para Apresentação ao Cliente (Desktop) -->
+    <aside class="pitch-panel">
+      <div class="pitch-card">
+        <div class="pitch-eyebrow">Mensagem Central do Produto</div>
+        <h2>Tudo para sua obra em um só lugar.</h2>
+        <p>Transforma o <strong>Armazém Home Center</strong> no ponto de encontro regional entre quem constrói, quem
+          presta serviços e as melhores ofertas da loja.</p>
+        <div class="pitch-pillars">
+          <div class="pillar-item">
+            <div class="pillar-ico">👷</div>
+            <div><strong>Catálogo de Profissionais</strong> — aberto a qualquer pessoa, gera tráfego antes mesmo da
+              compra.</div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-ico">🏆</div>
+            <div><strong>Clube Armazém PRO</strong> — fideliza pedreiros, eletricistas e pintores com pontos e níveis.
+            </div>
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-ico">📣</div>
+            <div><strong>Central de Ofertas &amp; Push</strong> — canal direto sem depender de algoritmo de redes
+              sociais.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pitch-card">
+        <div class="pitch-eyebrow">Simular Visão do Usuário</div>
+        <p>Mostre na reunião que o cliente comum usa o catálogo livremente sem precisar ser do Clube PRO:</p>
+        <div class="role-toggle-box">
+          <button type="button" class="role-btn active" id="roleProBtn" onclick="App.setUserRole('pro')">👷 Profissional
+            (Ouro)</button>
+          <button type="button" class="role-btn" id="roleClientBtn" onclick="App.setUserRole('client')">🏠 Cliente
+            Comum</button>
+        </div>
+      </div>
+
+      <div class="pitch-card">
+        <div class="pitch-eyebrow">Atalhos dos Fluxos da Reunião</div>
+        <div class="flow-buttons">
+          <button type="button" class="flow-btn" onclick="App.runDemoFlow('A')">
+            <div><strong>Fluxo A — Encontrar Profissional</strong><small>Catálogo → Filtro Pedreiro → Perfil →
+                Orçamento</small></div>
+            <span>→</span>
+          </button>
+          <button type="button" class="flow-btn" onclick="App.runDemoFlow('B')">
+            <div><strong>Fluxo B — Clube de Pontos PRO</strong><small>Cartão Canvas + QR Caixa → Extrato →
+                Resgate</small></div>
+            <span>→</span>
+          </button>
+          <button type="button" class="flow-btn" onclick="App.runDemoFlow('C')">
+            <div><strong>Fluxo C — Ofertas &amp; Campanhas</strong><small>Semana do Cimento → Detalhes da
+                Promoção</small></div>
+            <span>→</span>
+          </button>
+          <button type="button" class="flow-btn" onclick="App.runDemoFlow('E')">
+            <div><strong>Fluxo E — Cadastrar Profissional</strong><small>Envia cadastro → cai pendente no Painel
+                Admin</small></div>
+            <span>→</span>
+          </button>
+          <button type="button" class="flow-btn" onclick="App.setPresenterMode('admin')">
+            <div><strong>Fluxo F — Abrir Painel Web da Loja</strong><small>Aprovar cadastros, ver gráficos e disparar
+                Push</small></div>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Smartphone Interativo -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <!-- Statusbar -->
+        <div class="phone-statusbar">
+          <span id="phoneClock">09:41</span>
+          <div class="phone-notch"></div>
+          <span>5G • 94%</span>
+        </div>
+
+        <!-- Push Notification Simulado -->
+        <div class="push-banner" id="pushBanner" onclick="App.handlePushBannerClick()">
+          <svg class="brand-mark" style="width:32px;height:32px;border-radius:8px;" viewBox="0 0 64 64">
+            <rect width="64" height="64" rx="12" fill="#232420" />
+            <path d="M32 8 58 51H6L32 8Zm0 18-10 18h20L32 26Z" fill="#ff7e00" fill-rule="evenodd" />
+          </svg>
+          <div class="push-banner-content">
+            <b id="pushBannerTitle">Armazém Home Center</b>
+            <p id="pushBannerBody">Mensagem promocional</p>
+            <small>Agora mesmo • Toque para abrir</small>
+          </div>
+        </div>
+
+        <!-- Conteúdo Dinâmico das Telas do App -->
+        <div class="app-viewport" id="appViewport"></div>
+
+        <!-- Modal Sheet Interno do App -->
+        <div class="app-modal-backdrop" id="appModalBackdrop" onclick="if(event.target===this) App.closeAppModal()">
+          <div class="app-modal-sheet" id="appModalSheet"></div>
+        </div>
+
+        <!-- Toast de Feedback -->
+        <div class="app-toast" id="appToast"></div>
+
+        <!-- Barra de Navegação Inferior (5 Áreas Principais) -->
+        <nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal do aplicativo">
+          <button type="button" class="bnav-btn active" data-tab="home" onclick="App.navigate('home')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <span>Início</span>
+          </button>
+          <button type="button" class="bnav-btn" data-tab="pros" onclick="App.navigate('pros')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Profissionais</span>
+          </button>
+          <button type="button" class="bnav-btn" data-tab="club" onclick="App.navigate('club')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path
+                d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Clube</span>
+          </button>
+          <button type="button" class="bnav-btn" data-tab="offers" onclick="App.navigate('offers')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+              <circle cx="7" cy="7" r="1.5" fill="currentColor" />
+            </svg>
+            <span>Ofertas</span>
+          </button>
+          <button type="button" class="bnav-btn" data-tab="account" onclick="App.navigate('account')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M20 21a8 8 0 1 0-16 0" stroke-linecap="round" />
+            </svg>
+            <span>Conta</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+     MODO 2: PAINEL ADMINISTRATIVO WEB DA LOJA (DESKTOP)
+     ========================================================================= -->
+  <section class="stage-admin" id="stageAdmin">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div style="padding:4px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:10px;">
+          <div
+            style="font-size:11px;font-weight:800;text-transform:uppercase;color:var(--orange-dark);letter-spacing:0.06em;">
+            Painel da Loja</div>
+          <div style="font-size:15px;font-weight:900;margin-top:2px;">Armazém Home Center</div>
+        </div>
+        <button type="button" class="admin-nav-btn active" data-admin="dash" onclick="App.setAdminTab('dash')">
+          <span>📊 Dashboard Geral</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-admin="pros" onclick="App.setAdminTab('pros')">
+          <span>👷 Profissionais</span>
+          <span class="admin-badge" id="adminPendingBadge">1</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-admin="club" onclick="App.setAdminTab('club')">
+          <span>🏆 Gestão do Clube</span>
+        </button>
+        <button type="button" class="admin-nav-btn" data-admin="campaigns" onclick="App.setAdminTab('campaigns')">
+          <span>📣 Campanhas &amp; Push</span>
+        </button>
+      </aside>
+
+      <main id="adminContent"></main>
+    </div>
+  </section>
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+     DADOS SIMULADOS REALISTAS (BASEADOS NO BRIEFING + ARMAZÉM HOME CENTER)
+     ========================================================================= */
+  const CATEGORIES = [
+    { id: 'all', name: 'Todos', icon: '🏗️' },
+    { id: 'Pedreiro', name: 'Pedreiro', icon: '🧱' },
+    { id: 'Eletricista', name: 'Eletricista', icon: '⚡' },
+    { id: 'Encanador', name: 'Encanador', icon: '🔧' },
+    { id: 'Pintor', name: 'Pintor', icon: '🎨' },
+    { id: 'Gesseiro', name: 'Gesseiro', icon: '📐' },
+    { id: 'Azulejista', name: 'Azulejista', icon: '⬜' },
+    { id: 'Ar-Condicionado', name: 'Ar-Cond.', icon: '❄️' },
+    { id: 'Carpinteiro', name: 'Carpinteiro', icon: '🪚' }
+  ];
+
+  const state = {
+    presenterMode: 'mobile', // 'mobile' | 'admin'
+    adminTab: 'dash',
+    userRole: 'pro', // 'pro' | 'client'
+    currentTab: 'home',
+    subScreen: null, // null | { type: 'pro-detail', id } | { type: 'pro-register' } | { type: 'club-rewards' } | { type: 'club-statement' } | { type: 'offer-detail', id } | { type: 'notifications' } | { type: 'favorites' }
+    proFilters: { q: '', category: 'all', city: 'Todas', onlyAvailable: false, sortBy: 'rating' },
+    offerFilter: 'all',
+    favorites: [1, 4],
+    user: {
+      name: 'João Silva',
+      clientName: 'Mariana Ferreira',
+      cpf: '123.456.789-00',
+      phone: '(82) 99988-4411',
+      email: 'joao.obra@exemplo.com',
+      city: "Olho d'Água das Flores",
+      neighborhood: 'Centro',
+      points: 1250,
+      tier: 'Ouro',
+      nextTier: 'Diamante',
+      nextTierPoints: 2000,
+      code: 'ARMZ-PRO-8492',
+      prefs: {
+        promos: true,
+        club: true,
+        events: true,
+        news: false
+      }
+    },
+    professionals: [
+      {
+        id: 1,
+        name: 'João Silva',
+        specialty: 'Pedreiro',
+        extraSkills: ['Alvenaria Estrutural', 'Reboco', 'Contrapiso', 'Reformas Gerais'],
+        city: "Olho d'Água das Flores",
+        neighborhood: 'Centro',
+        rating: 4.9,
+        reviewsCount: 38,
+        available: true,
+        verified: true,
+        sponsored: true,
+        status: 'approved',
+        color: '#d96600',
+        experience: '14 anos de experiência',
+        bio: 'Especialista em reformas residenciais completas, levantamento de alvenaria, acabamento fino e assentamento de porcelanatos grandes formatos.',
+        areas: ['Centro', 'Alto do Cruzeiro', 'Cohab Nova', 'Monteirópolis'],
+        services: ['Construção de muros e paredes', 'Contrapiso e nivelamento', 'Reformas de banheiros e cozinhas', 'Instalação de bancadas e nichos'],
+        gallery: [
+          { title: 'Reforma Cozinha Gourmet', theme: 'porcelanato' },
+          { title: 'Alvenaria & Reboco Fino', theme: 'alvenaria' },
+          { title: 'Área Externa Deck', theme: 'fachada' }
+        ],
+        reviews: [
+          { author: 'Fernanda L. (Exemplo)', stars: 5, date: 'Há 4 dias', text: 'Pontual, obra super limpa e acabamento impecável no porcelanato.' },
+          { author: 'Ricardo M. (Exemplo)', stars: 5, date: 'Há 2 semanas', text: 'Recomendo demais. Cumpriu o prazo combinado e ajudou a calcular o material no Armazém.' }
+        ]
+      },
+      {
+        id: 2,
+        name: 'Marcos Santos',
+        specialty: 'Eletricista',
+        extraSkills: ['Quadros de Distribuição', 'Iluminação LED', 'NBR 5410'],
+        city: "Olho d'Água das Flores",
+        neighborhood: 'Alto do Cruzeiro',
+        rating: 4.8,
+        reviewsCount: 29,
+        available: true,
+        verified: true,
+        sponsored: false,
+        status: 'approved',
+        color: '#1d4ed8',
+        experience: '10 anos de experiência',
+        bio: 'Instalações elétricas residenciais e comerciais dentro das normas técnicas, montagem de quadros com DR/DPS e projetos luminotécnicos.',
+        areas: ['Centro', 'Alto do Cruzeiro', 'Santo Antônio', 'Olivença'],
+        services: ['Montagem e troca de quadro elétrico', 'Instalação de perfis de LED e lustres', 'Aterramento e proteção DPS', 'Troca de fiação antiga'],
+        gallery: [
+          { title: 'Quadro Elétrico Organizado', theme: 'eletrica' },
+          { title: 'Iluminação Sanca LED', theme: 'gesso' },
+          { title: 'Automação Sala', theme: 'eletrica' }
+        ],
+        reviews: [
+          { author: 'Cláudio R. (Exemplo)', stars: 5, date: 'Há 1 semana', text: 'Organizou todo o quadro de disjuntores e identificou circuito por circuito.' }
+        ]
+      },
+      {
+        id: 3,
+        name: 'Carlos Oliveira',
+        specialty: 'Encanador',
+        extraSkills: ['Caça-Vazamentos', 'Aquecedor Solar', 'Hidráulica Predial'],
+        city: 'Santana do Ipanema',
+        neighborhood: 'Centro',
+        rating: 4.7,
+        reviewsCount: 21,
+        available: false,
+        verified: true,
+        sponsored: false,
+        status: 'approved',
+        color: '#0f766e',
+        experience: '12 anos de experiência',
+        bio: 'Serviços hidráulicos completos, reparo rápido de vazamentos, instalação de caixas d’água, pressurizadores e louças sanitárias.',
+        areas: ['Centro', 'Monumental', 'Camoxinga', "Olho d'Água das Flores"],
+        services: ['Reparo de vazamentos sem quebra excessiva', 'Instalação de vasos, torneiras e chuveiros', 'Limpeza e instalação de caixa d’água', 'Tubulação de água quente e fria'],
+        gallery: [
+          { title: 'Tubulação Água Quente', theme: 'hidraulica' },
+          { title: 'Instalação Bancada Cuba', theme: 'porcelanato' },
+          { title: 'Barrilete Pressurizado', theme: 'hidraulica' }
+        ],
+        reviews: [
+          { author: 'Patrícia S. (Exemplo)', stars: 5, date: 'Há 9 dias', text: 'Resolveu um vazamento antigo no banheiro em poucas horas.' }
+        ]
+      },
+      {
+        id: 4,
+        name: 'Pedro Almeida',
+        specialty: 'Pintor',
+        extraSkills: ['Textura Granos', 'Cimento Queimado', 'Pintura Mecanizada'],
+        city: 'São José da Tapera',
+        neighborhood: 'Centro',
+        rating: 5.0,
+        reviewsCount: 44,
+        available: true,
+        verified: true,
+        sponsored: false,
+        status: 'approved',
+        color: '#7c3aed',
+        experience: '11 anos de experiência',
+        bio: 'Especialista em pintura fina, aplicação de textura Granos em fachadas, efeito cimento queimado e proteção completa de móveis e pisos.',
+        areas: ['Centro', 'Cohab', 'Carneiros', "Olho d'Água das Flores"],
+        services: ['Pintura interna e externa premium', 'Aplicação de Textura Granos e Grafiato', 'Massa corrida e lixamento sem poeira', 'Efeito cimento queimado e marmorato'],
+        gallery: [
+          { title: 'Textura Granos Fachada', theme: 'fachada' },
+          { title: 'Sala Cimento Queimado', theme: 'pintura' },
+          { title: 'Acabamento Residencial', theme: 'pintura' }
+        ],
+        reviews: [
+          { author: 'Juliana A. (Exemplo)', stars: 5, date: 'Há 3 dias', text: 'Protegeu todo o apartamento antes de pintar. Trabalho de revista!' }
+        ]
+      },
+      {
+        id: 5,
+        name: 'Antônio Costa',
+        specialty: 'Gesseiro',
+        extraSkills: ['Forro Drywall', 'Sanca Iluminada', 'Paredes 3D'],
+        city: 'Monteirópolis',
+        neighborhood: 'Centro',
+        rating: 4.6,
+        reviewsCount: 17,
+        available: true,
+        verified: true,
+        sponsored: false,
+        status: 'approved',
+        color: '#475569',
+        experience: '8 anos de experiência',
+        bio: 'Execução de forros rebaixados em Drywall, cortineiros embutidos, sancas fechadas e abertas para fita LED e painéis em gesso 3D.',
+        areas: ['Centro', 'Jacaré dos Homens', 'Batalha', "Olho d'Água das Flores"],
+        services: ['Forro Drywall com tabica', 'Cortineiro iluminado', 'Divisórias acústicas', 'Revestimento em Gesso 3D'],
+        gallery: [
+          { title: 'Sanca LED & Cortineiro', theme: 'gesso' },
+          { title: 'Parede Gesso 3D Sala', theme: 'gesso' },
+          { title: 'Forro Acústico', theme: 'porcelanato' }
+        ],
+        reviews: [
+          { author: 'Lucas B. (Exemplo)', stars: 5, date: 'Há 3 semanas', text: 'Forro super alinhado, ótimo custo-benefício.' }
+        ]
+      },
+      {
+        id: 6,
+        name: 'Rafael Mendes',
+        specialty: 'Azulejista',
+        extraSkills: ['Porcelanato Grandes Formatos', 'Cortes em 45° (Meia Esquadria)'],
+        city: 'Carneiros',
+        neighborhood: 'Centro',
+        rating: 4.9,
+        reviewsCount: 19,
+        available: true,
+        verified: false,
+        sponsored: false,
+        status: 'pending',
+        color: '#b45309',
+        experience: '9 anos de experiência',
+        bio: 'Assentamento de porcelanatos polidos e acetinados com niveladores, cortes em 45 graus para nichos e revestimentos de piscinas.',
+        areas: ['Centro', "Olho d'Água das Flores", 'Santana do Ipanema', 'São José da Tapera'],
+        services: ['Porcelanato até 120x120cm', 'Escadas e nichos em 45°', 'Revestimento de área molhada'],
+        gallery: [
+          { title: 'Porcelanato Polido 90x90', theme: 'porcelanato' },
+          { title: 'Banheiro Nicho 45°', theme: 'porcelanato' },
+          { title: 'Área Gourmet', theme: 'fachada' }
+        ],
+        reviews: []
+      }
+    ],
+    statement: [
+      { id: 1, date: '15/12/2026', desc: 'Compra no Armazém — NF #48219 (R$ 1.000)', pts: +100, type: 'credit' },
+      { id: 2, date: '12/12/2026', desc: 'Bônus Campanha: Semana do Pedreiro (2x)', pts: +150, type: 'bonus' },
+      { id: 3, date: '08/12/2026', desc: 'Resgate: Cupom R$ 50 em Tintas & Acessórios', pts: -400, type: 'debit' },
+      { id: 4, date: '02/12/2026', desc: 'Compra no Armazém — NF #47104 (R$ 2.500)', pts: +250, type: 'credit' },
+      { id: 5, date: '25/11/2026', desc: 'Indicação validada: Marcos Santos (Eletricista)', pts: +150, type: 'bonus' }
+    ],
+    rewards: [
+      { id: 1, title: 'Cupom R$ 50 de Desconto', pts: 400, validity: 'Válido por 30 dias', desc: 'Desconto direto no caixa para compras acima de R$ 250 em qualquer setor da loja.', tag: 'Mais Resgatado', icon: '🎟️' },
+      { id: 2, title: 'Cupom R$ 120 de Desconto', pts: 900, validity: 'Válido por 30 dias', desc: 'Válido para compras acima de R$ 600 em pisos, argamassas ou tintas.', tag: 'Nível Ouro', icon: '💳' },
+      { id: 3, title: 'Pontos em Dobro na Próxima Compra', pts: 300, validity: 'Uso em até 15 dias', desc: 'Ative antes de passar no caixa e ganhe 2x pontos em toda a nota fiscal.', tag: 'Acelerador', icon: '⚡' },
+      { id: 4, title: 'Kit Profissional Armazém (Trena + Camisa UV)', pts: 650, validity: 'Retirada na loja', desc: 'Retire seu kit exclusivo no balcão do Clube Armazém PRO apresentando o cupom.', tag: 'Brinde PRO', icon: '🧰' }
+    ],
+    offers: [
+      {
+        id: 1,
+        title: 'Semana do Cimento & Argamassa',
+        subtitle: 'Cimento CP-II 50kg com preço especial para obras',
+        category: 'Obra Bruta',
+        oldPrice: 'R$ 37,90',
+        newPrice: 'R$ 31,90',
+        unit: 'saco 50kg',
+        validity: 'Até 22/12/2026',
+        proOnly: false,
+        badge: '🔥 Mais Procurada',
+        theme: 'cimento',
+        conditions: 'Válido para compras presenciais ou retirada no Armazém Home Center enquanto durarem os estoques. Profissionais do Clube acumulam pontos em dobro nesta campanha.',
+        products: ['Cimento CP-II 50kg — R$ 31,90', 'Argamassa AC-III 20kg — R$ 34,90', 'Rejunte Acrílico 1kg — R$ 22,50']
+      },
+      {
+        id: 2,
+        title: 'Festival de Ferramentas PRO',
+        subtitle: 'Parafusadeira 20V Brushless + Maleta com 2 Baterias',
+        category: 'Ferramentas',
+        oldPrice: 'R$ 689,00',
+        newPrice: 'R$ 549,00',
+        unit: 'ou 6x sem juros',
+        validity: 'Até 30/12/2026',
+        proOnly: true,
+        badge: '🏆 Exclusivo PRO',
+        theme: 'ferramentas',
+        conditions: 'Oferta exclusiva para profissionais cadastrados no Clube Armazém PRO. Apresente seu CPF ou QR Code do aplicativo no caixa.',
+        products: ['Parafusadeira 20V Brushless — R$ 549,00', 'Nível a Laser Verde 15m — R$ 329,00', 'Disco Diamantado Porcelanato — R$ 39,90']
+      },
+      {
+        id: 3,
+        title: 'Novidades em Porcelanatos',
+        subtitle: 'Porcelanato Acetinado 84x84cm Retificado Tipo A',
+        category: 'Pisos',
+        oldPrice: 'R$ 89,90',
+        newPrice: 'R$ 69,90',
+        unit: 'o m²',
+        validity: 'Enquanto durar o lote',
+        proOnly: false,
+        badge: '✨ Lançamento',
+        theme: 'porcelanato',
+        conditions: 'Disponível nas cores Cimento Urbano, Areia Matte e Mármore Calacata. Consulte nosso showroom no Armazém Home Center.',
+        products: ['Porcelanato 84x84 Acetinado — R$ 69,90/m²', 'Porcelanato 84x84 Polido — R$ 74,90/m²', 'Nivelador de Piso (100 un.) — R$ 24,90']
+      },
+      {
+        id: 4,
+        title: 'Sábado do Profissional no Armazém',
+        subtitle: 'Café da manhã + Workshop Textura Granos & Brindes',
+        category: 'Eventos',
+        oldPrice: 'Entrada Gratuita',
+        newPrice: 'Sáb • 08h30',
+        unit: 'vagas limitadas',
+        validity: 'Este Sábado',
+        proOnly: true,
+        badge: '☕ Evento na Loja',
+        theme: 'evento',
+        conditions: 'Evento presencial no showroom do Armazém Home Center com demonstração prática de aplicação de Textura Granos, sorteio de ferramentas e +50 pontos bônus na presença.',
+        products: ['Café da manhã completo às 08h30', 'Demonstração prática com técnico Coral', '+50 pontos bônus no check-in pelo QR Code']
+      }
+    ],
+    notifications: [
+      { id: 1, title: 'Hoje tem oferta especial em cimento!', body: 'Semana do Cimento: CP-II 50kg por R$ 31,90 + Pontos em Dobro no Clube.', time: 'Há 20 min', unread: true, targetType: 'offer', targetId: 1 },
+      { id: 2, title: 'Você ganhou +100 pontos no Clube!', body: 'Sua compra NF #48219 foi confirmada. Saldo atual: 1.250 pontos (Nível Ouro).', time: 'Ontem', unread: true, targetType: 'club', targetId: null },
+      { id: 3, title: 'Sábado tem Café da Manhã PRO!', body: 'Workshop prático de Textura Granos + sorteio de ferramentas às 08h30 no Armazém.', time: 'Há 2 dias', unread: false, targetType: 'offer', targetId: 4 },
+      { id: 4, title: 'Chegaram novos Porcelanatos 84x84!', body: 'Confira os lançamentos polidos e acetinados a partir de R$ 69,90/m².', time: 'Há 4 dias', unread: false, targetType: 'offer', targetId: 3 }
+    ],
+    adminMetrics: {
+      totalUsers: 2840,
+      clubMembers: 612,
+      pointsDistributed: 428500,
+      pointsRedeemed: 184200,
+      pushesSent: 18
+    },
+    lastPushTarget: { type: 'offer', id: 1 },
+    pushTimer: null,
+    clubAnimFrame: null
+  };
+
+      /* =========================================================================
+         HELPERS & DESENHO DE CANVAS (HIDPI RETINA)
+         ========================================================================= */
+      const esc = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      const initials = (name) => name.trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+
+      function setupCanvas(canvas, w, h) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        return ctx;
+      }
+
+      /* Canvas 1: Cartão Metálico Ouro do Clube Armazém PRO com Shimmer + Anel de Progresso */
+      function drawClubCardCanvas(canvas) {
+        if (!canvas) return;
+        if (state.clubAnimFrame) cancelAnimationFrame(state.clubAnimFrame);
+        const w = 360, h = 196;
+        let phase = 0;
+
+        function frame() {
+          if (!document.body.contains(canvas)) return;
+          const ctx = setupCanvas(canvas, w, h);
+
+          // Fundo metálico escuro + brilho dourado/laranja Armazém
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, '#181917');
+          bg.addColorStop(0.55, '#2b2419');
+          bg.addColorStop(1, '#542d06');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          // Linhas geométricas arquitetônicas sutis
+          ctx.strokeStyle = 'rgba(255, 180, 70, 0.08)';
+          ctx.lineWidth = 1;
+          for (let i = -40; i < w + 80; i += 28) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i - 60, h);
+            ctx.stroke();
+          }
+
+          // Reflexo shimmer animado
+          const shimmerX = ((phase * 1.4) % (w + 220)) - 110;
+          const shim = ctx.createLinearGradient(shimmerX - 70, 0, shimmerX + 70, h);
+          shim.addColorStop(0, 'rgba(255,255,255,0)');
+          shim.addColorStop(0.5, 'rgba(255,205,120,0.11)');
+          shim.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = shim;
+          ctx.fillRect(0, 0, w, h);
+
+          // Logo Triângulo Armazém no canto superior esquerdo
+          ctx.save();
+          ctx.translate(18, 16);
+          ctx.fillStyle = '#ff7e00';
+          ctx.beginPath();
+          ctx.moveTo(14, 0); ctx.lineTo(28, 24); ctx.lineTo(0, 24); ctx.closePath();
+          ctx.moveTo(14, 10); ctx.lineTo(8, 20); ctx.lineTo(20, 20); ctx.closePath();
+          ctx.fill('evenodd');
+          ctx.restore();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 13px Inter, sans-serif';
+          ctx.fillText('CLUBE ARMAZÉM PRO', 54, 28);
+          ctx.fillStyle = '#ffb566';
+          ctx.font = '700 10px Inter, sans-serif';
+          ctx.fillText('PROGRAMA DE FIDELIDADE', 54, 41);
+
+          // Badge Nível Ouro
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.2)';
+          roundRect(ctx, w - 104, 16, 86, 24, 12);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = '#fcd34d';
+          ctx.font = '800 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('★ NÍVEL OURO', w - 61, 32);
+          ctx.textAlign = 'left';
+
+          // Saldo de pontos
+          ctx.fillStyle = '#b9bab2';
+          ctx.font = '600 11px Inter, sans-serif';
+          ctx.fillText('SALDO DISPONÍVEL', 20, 82);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 34px Inter, sans-serif';
+          ctx.fillText(state.user.points.toLocaleString('pt-BR'), 20, 117);
+          const ptsW = ctx.measureText(state.user.points.toLocaleString('pt-BR')).width;
+          ctx.fillStyle = '#ff9d3b';
+          ctx.font = '800 14px Inter, sans-serif';
+          ctx.fillText('pts', 26 + ptsW, 117);
+
+          // Anel radial de progresso para Diamante (Canvas)
+          const pct = Math.min(100, Math.round((state.user.points / state.user.nextTierPoints) * 100));
+          const cx = w - 62, cy = 104, r = 34;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 7;
+          ctx.stroke();
+
+          const startAng = -Math.PI / 2;
+          const endAng = startAng + (Math.PI * 2 * (pct / 100));
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, startAng, endAng);
+          ctx.strokeStyle = '#ff7e00';
+          ctx.lineCap = 'round';
+          ctx.lineWidth = 7;
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 14px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(pct + '%', cx, cy + 2);
+          ctx.fillStyle = '#c4c5bc';
+          ctx.font = '700 8.5px Inter, sans-serif';
+          ctx.fillText('DIAMANTE', cx, cy + 14);
+          ctx.textAlign = 'left';
+
+          // Rodapé do cartão
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fillRect(0, h - 42, w, 42);
+          ctx.fillStyle = '#f3f3ef';
+          ctx.font = '700 12px Inter, sans-serif';
+          ctx.fillText(state.user.name.toUpperCase(), 20, h - 18);
+          ctx.fillStyle = '#ffb566';
+          ctx.font = '700 11px monospace';
+          ctx.textAlign = 'right';
+          ctx.fillText(state.user.code, w - 20, h - 18);
+          ctx.textAlign = 'left';
+
+          phase += 1.2;
+          state.clubAnimFrame = requestAnimationFrame(frame);
+        }
+        frame();
+      }
+
+      /* Canvas 2: Gerador de QR Code Simulado Nítido no Caixa */
+      function drawQrCanvas(canvas, seedText) {
+        if (!canvas) return;
+        const size = 190;
+        const ctx = setupCanvas(canvas, size, size);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, size, size);
+
+        const cells = 21;
+        const pad = 14;
+        const cell = (size - pad * 2) / cells;
+
+        let hash = 2166136261;
+        for (let i = 0; i < seedText.length; i++) {
+          hash ^= seedText.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        const drawFinder = (gx, gy) => {
+          ctx.fillStyle = '#181917';
+          ctx.fillRect(pad + gx * cell, pad + gy * cell, 7 * cell, 7 * cell);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(pad + (gx + 1) * cell, pad + (gy + 1) * cell, 5 * cell, 5 * cell);
+          ctx.fillStyle = '#181917';
+          ctx.fillRect(pad + (gx + 2) * cell, pad + (gy + 2) * cell, 3 * cell, 3 * cell);
+        };
+
+        drawFinder(0, 0);
+        drawFinder(cells - 7, 0);
+        drawFinder(0, cells - 7);
+
+        ctx.fillStyle = '#181917';
+        for (let y = 0; y < cells; y++) {
+          for (let x = 0; x < cells; x++) {
+            const inFinder = (x < 8 && y < 8) || (x >= cells - 8 && y < 8) || (x < 8 && y >= cells - 8);
+            const inCenter = (x >= 8 && x <= 12 && y >= 8 && y <= 12);
+            if (inFinder || inCenter) continue;
+            hash = Math.imul(hash ^ (x * 31 + y * 17), 16777619);
+            if ((hash >>> 0) % 2 === 0) {
+              ctx.fillRect(pad + x * cell, pad + y * cell, cell - 0.3, cell - 0.3);
+            }
+          }
+        }
+
+        // Ícone Armazém central no QR Code
+        const box = 36;
+        const bx = (size - box) / 2;
+        ctx.fillStyle = '#181917';
+        roundRect(ctx, bx, bx, box, box, 8);
+        ctx.fill();
+        ctx.fillStyle = '#ff7e00';
+        ctx.beginPath();
+        ctx.moveTo(size / 2, bx + 6);
+        ctx.lineTo(bx + box - 6, bx + box - 7);
+        ctx.lineTo(bx + 6, bx + box - 7);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      /* Canvas 3: Miniaturas visuais de Obras & Banners de Ofertas (Zero imagens quebradas) */
+      function drawThemeVisualCanvas(canvas, theme) {
+        if (!canvas) return;
+        const w = 340, h = 140;
+        const ctx = setupCanvas(canvas, w, h);
+
+        const palettes = {
+          cimento: ['#262724', '#4d3319', '#ff7e00'],
+          ferramentas: ['#17191f', '#2d3748', '#f59e0b'],
+          porcelanato: ['#2f312e', '#5d574c', '#d4a373'],
+          evento: ['#241911', '#5a2e08', '#ff7e00'],
+          alvenaria: ['#4a2511', '#8b3e1b', '#e07a3f'],
+          eletrica: ['#0f172a', '#1e3a8a', '#38bdf8'],
+          hidraulica: ['#0f292e', '#0e7490', '#22d3ee'],
+          pintura: ['#2e1065', '#6d28d9', '#f472b6'],
+          fachada: ['#27272a', '#52525b', '#f97316'],
+          gesso: ['#1f2937', '#4b5563', '#fbbf24']
+        };
+        const pal = palettes[theme] || palettes.cimento;
+
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, pal[0]);
+        grad.addColorStop(1, pal[1]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Textura / Padrão arquitetônico por tema
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 1.2;
+        if (theme === 'porcelanato' || theme === 'alvenaria') {
+          const step = theme === 'porcelanato' ? 44 : 34;
+          for (let y = 0; y < h; y += step) {
+            const offset = theme === 'alvenaria' && (Math.floor(y / step) % 2 === 1) ? step / 2 : 0;
+            for (let x = -step; x < w + step; x += step) {
+              ctx.strokeRect(x + offset, y, step, step);
+            }
+          }
+        } else if (theme === 'eletrica') {
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+          ctx.lineWidth = 2;
+          for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            ctx.moveTo(20 + i * 75, h);
+            ctx.lineTo(20 + i * 75, 45 + (i % 2) * 20);
+            ctx.lineTo(65 + i * 75, 45 + (i % 2) * 20);
+            ctx.stroke();
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath();
+            ctx.arc(65 + i * 75, 45 + (i % 2) * 20, 4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (theme === 'pintura' || theme === 'fachada') {
+          for (let i = 0; i < 6; i++) {
+            ctx.fillStyle = `rgba(255,255,255,${0.04 + i * 0.015})`;
+            ctx.fillRect(i * 58, 0, 42, h);
+          }
+        } else {
+          for (let i = 0; i < 5; i++) {
+            ctx.beginPath();
+            ctx.arc(w - 40, h / 2, 26 + i * 24, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // Brilho sutil da cor de destaque
+        const glow = ctx.createRadialGradient(w * 0.82, h * 0.28, 6, w * 0.82, h * 0.28, 120);
+        glow.addColorStop(0, pal[2] + '66');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Vinheta inferior para leitura perfeita do texto
+        const vig = ctx.createLinearGradient(0, h * 0.35, 0, h);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.68)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      /* Canvas 4 & 5: Gráficos HiDPI no Painel Administrativo */
+      function drawAdminPointsChart(canvas) {
+        if (!canvas) return;
+        const w = canvas.parentElement.clientWidth || 520;
+        const h = 230;
+        const ctx = setupCanvas(canvas, w, h);
+
+        const months = ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+        const dist = [48, 56, 65, 74, 88, 97];
+        const red = [18, 24, 29, 34, 41, 46];
+
+        const padL = 42, padR = 16, padT = 22, padB = 34;
+        const cw = w - padL - padR;
+        const ch = h - padT - padB;
+        const maxVal = 110;
+
+        // Linhas de grade
+        ctx.strokeStyle = '#ecebe6';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#6c6d66';
+        ctx.font = '600 10.5px Inter, sans-serif';
+        for (let i = 0; i <= 4; i++) {
+          const val = Math.round((maxVal / 4) * i);
+          const y = padT + ch - (ch * (val / maxVal));
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.fillText(val + 'k', 8, y + 4);
+        }
+
+        const groupW = cw / months.length;
+        const barW = Math.min(24, groupW * 0.28);
+
+        months.forEach((m, idx) => {
+          const gx = padL + idx * groupW + groupW / 2;
+
+          // Barra Pontos Distribuídos (Laranja Armazém)
+          const h1 = (dist[idx] / maxVal) * ch;
+          ctx.fillStyle = '#ff7e00';
+          roundRect(ctx, gx - barW - 3, padT + ch - h1, barW, h1, 6);
+          ctx.fill();
+
+          // Barra Pontos Resgatados (Carvão Armazém)
+          const h2 = (red[idx] / maxVal) * ch;
+          ctx.fillStyle = '#181917';
+          roundRect(ctx, gx + 3, padT + ch - h2, barW, h2, 6);
+          ctx.fill();
+
+          ctx.fillStyle = '#6c6d66';
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(m, gx, h - 11);
+          ctx.textAlign = 'left';
+        });
+      }
+
+      function drawAdminCategoriesChart(canvas) {
+        if (!canvas) return;
+        const w = canvas.parentElement.clientWidth || 320;
+        const h = 230;
+        const ctx = setupCanvas(canvas, w, h);
+
+        const counts = {};
+        state.professionals.filter(p => p.status === 'approved').forEach(p => {
+          counts[p.specialty] = (counts[p.specialty] || 0) + 1;
+        });
+        const entries = Object.entries(counts);
+        const total = entries.reduce((a, b) => a + b[1], 0) || 1;
+        const colors = ['#ff7e00', '#181917', '#1d4ed8', '#15803d', '#7c3aed', '#0f766e'];
+
+        const cx = 92, cy = h / 2, r = 64;
+        let ang = -Math.PI / 2;
+
+        entries.forEach(([label, val], idx) => {
+          const slice = (val / total) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, ang, ang + slice);
+          ctx.strokeStyle = colors[idx % colors.length];
+          ctx.lineWidth = 22;
+          ctx.stroke();
+          ang += slice;
+        });
+
+        ctx.fillStyle = '#181917';
+        ctx.font = '900 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(total), cx, cy + 4);
+        ctx.fillStyle = '#6c6d66';
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.fillText('ATIVOS', cx, cy + 19);
+        ctx.textAlign = 'left';
+
+        // Legenda à direita
+        entries.forEach(([label, val], idx) => {
+          const ly = 44 + idx * 27;
+          ctx.fillStyle = colors[idx % colors.length];
+          roundRect(ctx, 182, ly - 9, 11, 11, 3);
+          ctx.fill();
+          ctx.fillStyle = '#181917';
+          ctx.font = '700 12px Inter, sans-serif';
+          ctx.fillText(label, 199, ly);
+          ctx.fillStyle = '#6c6d66';
+          ctx.font = '600 11.5px Inter, sans-serif';
+          ctx.fillText(`${val} (${Math.round((val / total) * 100)}%)`, 280, ly);
+        });
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      /* =========================================================================
+         RENDERIZAÇÃO DAS TELAS DO APP MOBILE
+         ========================================================================= */
+      const App = {
+        init() {
+          this.updateClock();
+          setInterval(() => this.updateClock(), 20000);
+          this.renderMobile();
+          this.renderAdmin();
+        },
+
+        updateClock() {
+          const el = document.getElementById('phoneClock');
+          if (!el) return;
+          const d = new Date();
+          el.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        },
+
+        setPresenterMode(mode) {
+          state.presenterMode = mode;
+          document.getElementById('modeBtnMobile').classList.toggle('active', mode === 'mobile');
+          document.getElementById('modeBtnAdmin').classList.toggle('active', mode === 'admin');
+          document.getElementById('stageMobile').style.display = mode === 'mobile' ? 'flex' : 'none';
+          document.getElementById('stageAdmin').classList.toggle('active', mode === 'admin');
+          if (mode === 'admin') {
+            this.renderAdmin();
+          } else {
+            this.renderMobile();
+          }
+        },
+
+        setUserRole(role) {
+          state.userRole = role;
+          document.getElementById('roleProBtn')?.classList.toggle('active', role === 'pro');
+          document.getElementById('roleClientBtn')?.classList.toggle('active', role === 'client');
+          state.subScreen = null;
+          this.renderMobile();
+          this.toast(role === 'pro' ? 'Visão Profissional (Clube Ouro) ativada' : 'Visão Cliente Comum ativada (Catálogo livre)');
+        },
+
+        navigate(tab) {
+          state.currentTab = tab;
+          state.subScreen = null;
+          this.closeAppModal();
+          this.renderMobile();
+          document.getElementById('appViewport').scrollTop = 0;
+        },
+
+        openSubScreen(sub) {
+          state.subScreen = sub;
+          this.renderMobile();
+          document.getElementById('appViewport').scrollTop = 0;
+        },
+
+        runDemoFlow(flow) {
+          this.setPresenterMode('mobile');
+          if (flow === 'A') {
+            state.proFilters = { q: '', category: 'Pedreiro', city: 'Todas', onlyAvailable: false, sortBy: 'rating' };
+            this.navigate('pros');
+            this.toast('Fluxo A: Filtrado por Pedreiros. Toque em João Silva!');
+          } else if (flow === 'B') {
+            this.setUserRole('pro');
+            this.navigate('club');
+            this.toast('Fluxo B: Explore o Cartão PRO, Extrato e Troca de Pontos!');
+          } else if (flow === 'C') {
+            this.navigate('offers');
+            this.toast('Fluxo C: Toque em uma campanha para ver condições.');
+          } else if (flow === 'E') {
+            state.currentTab = 'pros';
+            this.openSubScreen({ type: 'pro-register' });
+            this.toast('Fluxo E: Envie um cadastro e aprove no Painel Admin!');
+          }
+        },
+
+        toast(msg) {
+          const el = document.getElementById('appToast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(this._toastTimer);
+          this._toastTimer = setTimeout(() => el.classList.remove('show'), 2900);
+        },
+
+        triggerSimulatedPush(title, body, targetType = 'offer', targetId = 1) {
+          state.notifications.unshift({
+            id: Date.now(),
+            title,
+            body,
+            time: 'Agora mesmo',
+            unread: true,
+            targetType,
+            targetId
+          });
+          state.lastPushTarget = { type: targetType, id: targetId };
+          if (state.presenterMode !== 'mobile') {
+            this.setPresenterMode('mobile');
+          } else {
+            this.renderMobile();
+          }
+          document.getElementById('pushBannerTitle').textContent = title;
+          document.getElementById('pushBannerBody').textContent = body;
+          const banner = document.getElementById('pushBanner');
+          banner.classList.add('show');
+          clearTimeout(state.pushTimer);
+          state.pushTimer = setTimeout(() => banner.classList.remove('show'), 5500);
+        },
+
+        handlePushBannerClick() {
+          document.getElementById('pushBanner').classList.remove('show');
+          const t = state.lastPushTarget;
+          if (t.type === 'offer' && t.id) {
+            state.currentTab = 'offers';
+            this.openSubScreen({ type: 'offer-detail', id: t.id });
+          } else if (t.type === 'club') {
+            this.navigate('club');
+          } else {
+            this.openSubScreen({ type: 'notifications' });
+          }
+        },
+
+        openAppModal(html) {
+          document.getElementById('appModalSheet').innerHTML = html;
+          document.getElementById('appModalBackdrop').classList.add('open');
+        },
+
+        closeAppModal() {
+          document.getElementById('appModalBackdrop').classList.remove('open');
+        },
+
+        renderMobile() {
+          if (state.clubAnimFrame) cancelAnimationFrame(state.clubAnimFrame);
+
+          // Atualiza bottom nav
+          document.querySelectorAll('#bottomNav .bnav-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tab === state.currentTab);
+          });
+
+          const vp = document.getElementById('appViewport');
+          const sub = state.subScreen;
+
+          if (sub) {
+            if (sub.type === 'pro-detail') return this.renderProDetail(vp, sub.id);
+            if (sub.type === 'pro-register') return this.renderProRegister(vp);
+            if (sub.type === 'club-rewards') return this.renderClubRewards(vp);
+            if (sub.type === 'club-statement') return this.renderClubStatement(vp);
+            if (sub.type === 'offer-detail') return this.renderOfferDetail(vp, sub.id);
+            if (sub.type === 'notifications') return this.renderNotifications(vp);
+            if (sub.type === 'favorites') return this.renderFavorites(vp);
+          }
+
+          if (state.currentTab === 'home') return this.renderHome(vp);
+          if (state.currentTab === 'pros') return this.renderPros(vp);
+          if (state.currentTab === 'club') return this.renderClub(vp);
+          if (state.currentTab === 'offers') return this.renderOffers(vp);
+          if (state.currentTab === 'account') return this.renderAccount(vp);
+        },
+
+        /* ---------------- TELA 1: INÍCIO ---------------- */
+        renderHome(vp) {
+          const unreadCount = state.notifications.filter(n => n.unread).length;
+          const displayName = state.userRole === 'pro' ? state.user.name : state.user.clientName;
+          const approvedPros = state.professionals.filter(p => p.status === 'approved').slice(0, 3);
+          const featuredOffer = state.offers[0];
+
+          vp.innerHTML = `
+        <div class="app-header">
+          <div class="app-header-row">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg style="width:34px;height:34px;border-radius:9px;" viewBox="0 0 64 64">
+                <rect width="64" height="64" rx="12" fill="#262722"/>
+                <path d="M32 8 58 51H6L32 8Zm0 18-10 18h20L32 26Z" fill="#ff7e00" fill-rule="evenodd"/>
+              </svg>
+              <div class="app-greeting">
+                <small>Armazém Home Center</small>
+                <h2>Olá, ${esc(displayName.split(' ')[0])} 👋</h2>
+              </div>
+            </div>
+            <button type="button" class="app-icon-btn" onclick="App.openSubScreen({type:'notifications'})" aria-label="Notificações">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              ${unreadCount > 0 ? `<span class="notif-dot">${unreadCount}</span>` : ''}
+            </button>
+          </div>
+        </div>
+
+        <div class="app-pad">
+          <div class="hero-banner" onclick="App.openSubScreen({type:'offer-detail', id:${featuredOffer.id}})">
+            <span class="hero-tag">${esc(featuredOffer.badge)}</span>
+            <h4>${esc(featuredOffer.title)}</h4>
+            <p>${esc(featuredOffer.subtitle)} — a partir de <strong>${esc(featuredOffer.newPrice)}</strong>.</p>
+            <span class="hero-cta">Ver campanha completa →</span>
+          </div>
+
+          <div class="quick-grid">
+            <button type="button" class="quick-tile" onclick="App.navigate('pros')">
+              <div class="quick-tile-ico" style="background:#fff2e2;">👷</div>
+              <span>Profissionais</span>
+            </button>
+            <button type="button" class="quick-tile" onclick="App.navigate('club')">
+              <div class="quick-tile-ico" style="background:#fef3c7;">🏆</div>
+              <span>Clube PRO</span>
+            </button>
+            <button type="button" class="quick-tile" onclick="App.navigate('offers')">
+              <div class="quick-tile-ico" style="background:#fee2e2;">🔥</div>
+              <span>Ofertas</span>
+            </button>
+            <button type="button" class="quick-tile" onclick="App.openQrModal()">
+              <div class="quick-tile-ico" style="background:#dbeafe;">📱</div>
+              <span>QR Caixa</span>
+            </button>
+          </div>
+
+          ${state.userRole === 'pro' ? `
+            <div class="club-mini" onclick="App.navigate('club')">
+              <div>
+                <div class="club-mini-badge">★ Clube Armazém PRO • ${esc(state.user.tier)}</div>
+                <div class="club-mini-pts">${state.user.points.toLocaleString('pt-BR')} <span style="font-size:12px;color:#ffb15e;">pontos</span></div>
+                <div class="club-mini-sub">Faltam ${(state.user.nextTierPoints - state.user.points).toLocaleString('pt-BR')} pts para Diamante</div>
+              </div>
+              <span class="btn btn-primary btn-sm">Resgatar</span>
+            </div>
+          ` : `
+            <div class="card" style="margin-top:14px;background:#fffaf2;border-color:var(--orange-border);">
+              <div style="font-size:11px;font-weight:800;color:var(--orange-dark);text-transform:uppercase;">Está construindo ou reformando?</div>
+              <div style="font-size:14px;font-weight:800;margin:3px 0 4px;">Encontre profissionais verificados na sua região</div>
+              <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Pedreiros, eletricistas, pintores e encanadores — uso gratuito mesmo sem cadastro no Clube.</p>
+              <button type="button" class="btn btn-dark btn-sm" onclick="App.navigate('pros')">Explorar Catálogo →</button>
+            </div>
+          `}
+
+          <div class="sec-head">
+            <h3>Profissionais em Destaque</h3>
+            <button type="button" class="sec-link" onclick="App.navigate('pros')">Ver todos</button>
+          </div>
+          ${approvedPros.map(p => this.renderProCardHtml(p)).join('')}
+
+          <div class="sec-head">
+            <h3>Ofertas da Semana</h3>
+            <button type="button" class="sec-link" onclick="App.navigate('offers')">Ver ofertas</button>
+          </div>
+          ${state.offers.slice(1, 3).map(o => this.renderOfferCardHtml(o)).join('')}
+        </div>
+      `;
+
+          this.hydrateVisualCanvases(vp);
+        },
+
+        /* ---------------- TELA 2: CATÁLOGO DE PROFISSIONAIS ---------------- */
+        renderPros(vp) {
+          const f = state.proFilters;
+          const cities = ['Todas', ...new Set(state.professionals.filter(p => p.status === 'approved').map(p => p.city))];
+
+          let list = state.professionals.filter(p => p.status === 'approved');
+          if (f.category !== 'all') list = list.filter(p => p.specialty === f.category);
+          if (f.city !== 'Todas') list = list.filter(p => p.city === f.city);
+          if (f.onlyAvailable) list = list.filter(p => p.available);
+          if (f.q.trim()) {
+            const q = f.q.toLowerCase();
+            list = list.filter(p =>
+              p.name.toLowerCase().includes(q) ||
+              p.specialty.toLowerCase().includes(q) ||
+              p.neighborhood.toLowerCase().includes(q) ||
+              p.services.some(s => s.toLowerCase().includes(q))
+            );
+          }
+
+          if (f.sortBy === 'rating') {
+            list.sort((a, b) => (b.sponsored - a.sponsored) || (b.rating - a.rating));
+          } else {
+            list.sort((a, b) => b.reviewsCount - a.reviewsCount);
+          }
+
+          vp.innerHTML = `
+        <div class="app-header">
+          <div class="app-header-row">
+            <div class="app-greeting">
+              <small>Catálogo Aberto da Região</small>
+              <h2>Encontrar Profissionais</h2>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="App.openSubScreen({type:'pro-register'})">+ Cadastrar</button>
+          </div>
+        </div>
+
+        <div class="app-pad">
+          <div class="search-input-wrap">
+            <span>🔍</span>
+            <input type="search" id="proSearchInput" placeholder="Buscar pedreiro, pintor, bairro..." value="${esc(f.q)}" oninput="App.updateProFilter('q', this.value)">
+          </div>
+
+          <div class="chips-scroll">
+            ${CATEGORIES.map(c => `
+              <button type="button" class="chip ${f.category === c.id ? 'active' : ''}" onclick="App.updateProFilter('category', '${c.id}')">
+                <span>${c.icon}</span> ${esc(c.name)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="filter-row">
+            <select class="mini-select" onchange="App.updateProFilter('city', this.value)">
+              ${cities.map(c => `<option value="${esc(c)}" ${f.city === c ? 'selected' : ''}>📍 Cidade: ${esc(c)}</option>`).join('')}
+            </select>
+            <select class="mini-select" onchange="App.updateProFilter('sortBy', this.value)">
+              <option value="rating" ${f.sortBy === 'rating' ? 'selected' : ''}>⭐ Melhor Avaliação</option>
+              <option value="reviews" ${f.sortBy === 'reviews' ? 'selected' : ''}>💬 Mais Avaliados</option>
+            </select>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 12px;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;">
+              <input type="checkbox" ${f.onlyAvailable ? 'checked' : ''} onchange="App.updateProFilter('onlyAvailable', this.checked)" style="accent-color:var(--orange);width:15px;height:15px;">
+              Apenas disponíveis agora
+            </label>
+            <span style="font-size:11.5px;color:var(--muted);font-weight:600;">${list.length} resultado(s)</span>
+          </div>
+
+          ${list.length === 0 ? `
+            <div class="card" style="text-align:center;padding:28px 16px;">
+              <div style="font-size:30px;margin-bottom:8px;">🔎</div>
+              <strong style="font-size:14px;">Nenhum profissional encontrado</strong>
+              <p style="font-size:12px;color:var(--muted);margin:4px 0 12px;">Tente limpar os filtros ou buscar outra especialidade.</p>
+              <button type="button" class="btn btn-outline btn-sm" onclick="App.resetProFilters()">Limpar filtros</button>
+            </div>
+          ` : list.map(p => this.renderProCardHtml(p)).join('')}
+
+          <div class="card" style="margin-top:14px;background:var(--ink);color:#fff;">
+            <div style="font-size:11px;font-weight:800;color:var(--orange);text-transform:uppercase;">É profissional da construção?</div>
+            <div style="font-size:14.5px;font-weight:800;margin:3px 0 4px;">Divulgue seu trabalho no Armazém</div>
+            <p style="font-size:12px;color:#b8b9b1;margin-bottom:10px;">Receba pedidos de orçamento da sua cidade e conquiste o selo de verificação cadastral.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="App.openSubScreen({type:'pro-register'})">Solicitar meu cadastro →</button>
+          </div>
+        </div>
+      `;
+        },
+
+        renderProCardHtml(p) {
+          const isFav = state.favorites.includes(p.id);
+          return `
+        <div class="pro-card ${p.sponsored ? 'sponsored' : ''}" onclick="App.openSubScreen({type:'pro-detail', id:${p.id}})">
+          <div class="pro-avatar" style="background:linear-gradient(135deg, ${p.color}, #181917);">
+            ${initials(p.name)}
+          </div>
+          <div class="pro-info">
+            <div class="pro-name-row">
+              <span class="pro-name">${esc(p.name)}</span>
+              ${p.verified ? `<span class="badge-verified" title="Cadastro validado pela loja">✓ Verificado</span>` : ''}
+              ${p.sponsored ? `<span class="badge-sponsored">Destaque</span>` : ''}
+            </div>
+            <div class="pro-meta">${esc(p.specialty)} • ${esc(p.neighborhood)}, ${esc(p.city)}</div>
+            <div class="pro-bottom">
+              <span class="rating-pill">⭐ ${p.rating.toFixed(1)} <small>(${p.reviewsCount})</small></span>
+              ${p.available
+              ? `<span class="badge-avail">● Disponível</span>`
+              : `<span class="badge-busy">Agenda cheia</span>`}
+              <span style="font-size:13px;" title="Favorito">${isFav ? '❤️' : '🤍'}</span>
+            </div>
+          </div>
+        </div>
+      `;
+        },
+
+        updateProFilter(key, val) {
+          state.proFilters[key] = val;
+          this.renderMobile();
+          if (key === 'q') {
+            const inp = document.getElementById('proSearchInput');
+            if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+          }
+        },
+
+        resetProFilters() {
+          state.proFilters = { q: '', category: 'all', city: 'Todas', onlyAvailable: false, sortBy: 'rating' };
+          this.renderMobile();
+        },
+
+        /* ---------------- TELA 3: PERFIL DO PROFISSIONAL ---------------- */
+        renderProDetail(vp, id) {
+          const p = state.professionals.find(x => x.id === id);
+          if (!p) return this.navigate('pros');
+          const isFav = state.favorites.includes(p.id);
+
+          vp.innerHTML = `
+        <div class="sub-header">
+          <button type="button" class="back-btn" onclick="App.openSubScreen(null)">←</button>
+          <h3 style="flex:1;">Perfil do Profissional</h3>
+          <button type="button" class="back-btn" onclick="App.toggleFavorite(${p.id})" title="Favoritar">${isFav ? '❤️' : '🤍'}</button>
+          <button type="button" class="back-btn" onclick="App.toast('Link do perfil copiado (simulação)!')" title="Compartilhar">↗</button>
+        </div>
+
+        <div class="app-pad">
+          <div class="card" style="text-align:center;">
+            <div class="pro-avatar" style="width:78px;height:78px;border-radius:22px;font-size:24px;margin:0 auto 10px;background:linear-gradient(135deg, ${p.color}, #181917);">
+              ${initials(p.name)}
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">
+              <h2 style="font-size:18px;font-weight:900;">${esc(p.name)}</h2>
+              ${p.verified ? `<span class="badge-verified">✓ Verificado</span>` : ''}
+            </div>
+            <div style="font-size:13px;font-weight:700;color:var(--orange-dark);margin-top:2px;">${esc(p.specialty)} • ${esc(p.experience)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">📍 ${esc(p.neighborhood)}, ${esc(p.city)}</div>
+
+            <div style="display:flex;justify-content:center;gap:10px;margin:10px 0 12px;">
+              <span class="rating-pill">⭐ ${p.rating.toFixed(1)} <small>(${p.reviewsCount} avaliações)</small></span>
+              ${p.available ? `<span class="badge-avail">● Disponível</span>` : `<span class="badge-busy">Agenda cheia</span>`}
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn btn-green btn-sm" onclick="App.simulateWhatsApp('${esc(p.name)}')">💬 WhatsApp</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="App.openBudgetModal(${p.id})">📋 Pedir Orçamento</button>
+            </div>
+          </div>
+
+          ${p.verified ? `
+            <div style="font-size:11px;color:var(--muted);background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:8px 10px;margin-top:10px;line-height:1.4;">
+              <strong>Nota sobre o Selo Verificado:</strong> indica que o Armazém Home Center realizou a validação cadastral do profissional. A contratação e garantia do serviço são acordadas diretamente entre cliente e prestador.
+            </div>
+          ` : ''}
+
+          <div class="card" style="margin-top:10px;">
+            <h4 style="font-size:13.5px;font-weight:800;margin-bottom:6px;">Sobre o profissional</h4>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">${esc(p.bio)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;">
+              ${p.extraSkills.map(s => `<span class="chip" style="padding:4px 9px;font-size:11px;">${esc(s)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:10px;">
+            <h4 style="font-size:13.5px;font-weight:800;margin-bottom:6px;">Serviços oferecidos</h4>
+            <ul style="padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.65;">
+              ${p.services.map(s => `<li>${esc(s)}</li>`).join('')}
+            </ul>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">
+              <strong>Bairros atendidos:</strong> ${esc(p.areas.join(', '))}
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:10px;">
+            <h4 style="font-size:13.5px;font-weight:800;">Galeria de trabalhos (Ilustrativo)</h4>
+            <div class="gallery-grid">
+              ${p.gallery.map(g => `
+                <div class="gallery-tile">
+                  <canvas data-visual-theme="${esc(g.theme)}"></canvas>
+                  <div class="gallery-caption">${esc(g.title)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <h4 style="font-size:13.5px;font-weight:800;">Avaliações (${p.reviews.length})</h4>
+              <button type="button" class="sec-link" onclick="App.openReviewModal(${p.id})">+ Avaliar</button>
+            </div>
+            ${p.reviews.length === 0 ? `<p style="font-size:12px;color:var(--muted);">Ainda sem avaliações registradas.</p>` :
+              p.reviews.map(r => `
+                <div style="padding:9px 0;border-top:1px solid var(--line);">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;">
+                    <strong>${esc(r.author)}</strong>
+                    <span style="color:var(--gold);">${'★'.repeat(r.stars)}</span>
+                  </div>
+                  <p style="font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4;">${esc(r.text)}</p>
+                  <small style="font-size:10.5px;color:#999a92;">${esc(r.date)}</small>
+                </div>
+              `).join('')}
+          </div>
+        </div>
+      `;
+
+          this.hydrateVisualCanvases(vp);
+        },
+
+        toggleFavorite(id) {
+          const idx = state.favorites.indexOf(id);
+          if (idx >= 0) {
+            state.favorites.splice(idx, 1);
+            this.toast('Removido dos favoritos');
+          } else {
+            state.favorites.push(id);
+            this.toast('Salvo nos seus favoritos ❤️');
+          }
+          this.renderMobile();
+        },
+
+        simulateWhatsApp(name) {
+          this.openAppModal(`
+        <div style="text-align:center;padding:8px 0;">
+          <div style="font-size:38px;margin-bottom:6px;">💬</div>
+          <h3 style="font-size:17px;font-weight:800;">Contato Simulado via WhatsApp</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:6px 0 14px;line-height:1.5;">
+            No aplicativo em produção, este botão abrirá o WhatsApp diretamente com <strong>${esc(name)}</strong> já com a mensagem pré-preenchida indicando que o cliente encontrou o contato no <strong>App Armazém Home Center</strong>.
+          </p>
+          <button type="button" class="btn btn-dark btn-block" onclick="App.closeAppModal()">Entendi</button>
+        </div>
+      `);
+        },
+
+        openBudgetModal(proId) {
+          const p = state.professionals.find(x => x.id === proId);
+          this.openAppModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-size:16px;font-weight:800;">Solicitar Orçamento</h3>
+          <button type="button" class="back-btn" onclick="App.closeAppModal()">✕</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Enviar pedido para <strong>${esc(p.name)} (${esc(p.specialty)})</strong></p>
+        <form onsubmit="App.submitBudget(event, '${esc(p.name)}')">
+          <div class="field">
+            <label>Descreva o serviço necessário</label>
+            <textarea rows="3" required placeholder="Ex: Troca de 25m² de porcelanato na sala..."></textarea>
+          </div>
+          <div class="field">
+            <label>Seu bairro / região</label>
+            <input type="text" required value="Centro, Olho d'Água das Flores">
+          </div>
+          <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);margin-bottom:14px;">
+            <input type="checkbox" checked style="accent-color:var(--orange);"> Enviar também para até 3 profissionais verificados da categoria
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Enviar Solicitação (Simulação)</button>
+        </form>
+      `);
+        },
+
+        submitBudget(e, proName) {
+          e.preventDefault();
+          this.closeAppModal();
+          this.toast(`Orçamento enviado para ${proName}! (Simulação)`);
+        },
+
+        openReviewModal(proId) {
+          this.openAppModal(`
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-size:16px;font-weight:800;">Avaliar Profissional</h3>
+          <button type="button" class="back-btn" onclick="App.closeAppModal()">✕</button>
+        </div>
+        <form onsubmit="App.submitReview(event, ${proId})">
+          <div class="field">
+            <label>Nota (1 a 5 estrelas)</label>
+            <select id="revStars">
+              <option value="5">★★★★★ — Excelente (5)</option>
+              <option value="4">★★★★ — Muito bom (4)</option>
+              <option value="3">★★★ — Regular (3)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Comentário sobre o serviço</label>
+            <textarea id="revText" rows="3" required placeholder="Conte como foi o atendimento e a qualidade..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Publicar Avaliação (Exemplo)</button>
+        </form>
+      `);
+        },
+
+        submitReview(e, proId) {
+          e.preventDefault();
+          const p = state.professionals.find(x => x.id === proId);
+          const stars = parseInt(document.getElementById('revStars').value, 10);
+          const text = document.getElementById('revText').value.trim();
+          p.reviews.unshift({ author: 'Você (Demonstração)', stars, date: 'Agora mesmo', text });
+          p.reviewsCount += 1;
+          this.closeAppModal();
+          this.renderMobile();
+          this.toast('Avaliação adicionada com sucesso! ⭐');
+        },
+
+        /* ---------------- TELA 4: CADASTRO DE PROFISSIONAL (FLUXO E) ---------------- */
+        renderProRegister(vp) {
+          vp.innerHTML = `
+        <div class="sub-header">
+          <button type="button" class="back-btn" onclick="App.openSubScreen(null)">←</button>
+          <h3>Cadastrar como Profissional</h3>
+        </div>
+        <div class="app-pad">
+          <div class="card">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.45;">
+              Preencha seus dados para aparecer no Catálogo do <strong>Armazém Home Center</strong> e solicitar acesso ao <strong>Clube PRO</strong>. O cadastro entra imediatamente na fila de aprovação do Painel Admin!
+            </div>
+            <form onsubmit="App.submitProRegistration(event)">
+              <div class="field"><label>Nome completo *</label><input id="regName" required placeholder="Ex: José Roberto Ferreira"></div>
+              <div class="field">
+                <label>Especialidade principal *</label>
+                <select id="regSpec">
+                  ${CATEGORIES.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="field"><label>Cidade *</label><input id="regCity" required value="Olho d'Água das Flores"></div>
+                <div class="field"><label>Bairro *</label><input id="regNeigh" required placeholder="Ex: Centro"></div>
+              </div>
+              <div class="field"><label>WhatsApp / Telefone *</label><input id="regPhone" required placeholder="(82) 99999-0000"></div>
+              <div class="field"><label>Apresentação dos serviços *</label><textarea id="regBio" rows="3" required placeholder="Conte sua experiência e serviços que realiza..."></textarea></div>
+              <button type="submit" class="btn btn-primary btn-block">Enviar Cadastro para Análise</button>
+            </form>
+          </div>
+        </div>
+      `;
+        },
+
+        submitProRegistration(e) {
+          e.preventDefault();
+          const newPro = {
+            id: Date.now(),
+            name: document.getElementById('regName').value.trim(),
+            specialty: document.getElementById('regSpec').value,
+            extraSkills: ['Cadastro via App'],
+            city: document.getElementById('regCity').value.trim(),
+            neighborhood: document.getElementById('regNeigh').value.trim(),
+            rating: 5.0,
+            reviewsCount: 0,
+            available: true,
+            verified: false,
+            sponsored: false,
+            status: 'pending',
+            color: '#ea580c',
+            experience: 'Novo cadastrado',
+            bio: document.getElementById('regBio').value.trim(),
+            areas: [document.getElementById('regNeigh').value.trim()],
+            services: ['Serviços na área de ' + document.getElementById('regSpec').value],
+            gallery: [{ title: 'Portfólio Enviado', theme: 'alvenaria' }],
+            reviews: []
+          };
+          state.professionals.unshift(newPro);
+          this.updateAdminBadges();
+
+          const vp = document.getElementById('appViewport');
+          vp.innerHTML = `
+        <div class="sub-header">
+          <button type="button" class="back-btn" onclick="App.navigate('pros')">←</button>
+          <h3>Cadastro Recebido</h3>
+        </div>
+        <div class="app-pad">
+          <div class="card" style="text-align:center;padding:26px 18px;">
+            <div style="font-size:44px;margin-bottom:8px;">⏳</div>
+            <span class="status-pill st-pending" style="margin-bottom:10px;">Em Análise pela Loja</span>
+            <h3 style="font-size:17px;font-weight:900;margin-bottom:6px;">Recebemos seu cadastro, ${esc(newPro.name)}!</h3>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:16px;">
+              A equipe do <strong>Armazém Home Center</strong> vai validar seus dados para liberar o perfil público e o Selo de Verificação.
+            </p>
+            <button type="button" class="btn btn-primary btn-block" style="margin-bottom:8px;" onclick="App.setPresenterMode('admin'); App.setAdminTab('pros');">
+              🖥️ Aprovar agora no Painel da Loja →
+            </button>
+            <button type="button" class="btn btn-outline btn-block" onclick="App.navigate('pros')">Voltar ao Catálogo</button>
+          </div>
+        </div>
+      `;
+        },
+
+        /* ---------------- TELA 5: CLUBE DE PONTOS PRO (CANVAS) ---------------- */
+        renderClub(vp) {
+          if (state.userRole === 'client') {
+            vp.innerHTML = `
+          <div class="app-header">
+            <div class="app-greeting"><small>Programa de Fidelidade</small><h2>Clube Armazém PRO</h2></div>
+          </div>
+          <div class="app-pad">
+            <div class="card" style="text-align:center;padding:24px 16px;">
+              <div style="font-size:42px;margin-bottom:8px;">🏆</div>
+              <h3 style="font-size:17px;font-weight:900;">Benefícios exclusivos para Profissionais</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin:8px 0 16px;line-height:1.5;">
+                Pedreiros, eletricistas, pintores e encanadores acumulam pontos em cada compra no Armazém e trocam por descontos e ferramentas.
+              </p>
+              <button type="button" class="btn btn-primary btn-block" style="margin-bottom:8px;" onclick="App.openSubScreen({type:'pro-register'})">Solicitar Participação no Clube</button>
+              <button type="button" class="btn btn-outline btn-block" onclick="App.setUserRole('pro')">Ver demonstração como Profissional Ouro</button>
+            </div>
+          </div>
+        `;
+            return;
+          }
+
+          vp.innerHTML = `
+        <div class="app-header">
+          <div class="app-header-row">
+            <div class="app-greeting">
+              <small>Fidelidade para Profissionais</small>
+              <h2>Clube Armazém PRO</h2>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="App.openQrModal()">📱 QR Caixa</button>
+          </div>
+        </div>
+
+        <div class="app-pad">
+          <!-- Cartão Metálico Ouro Animado em Canvas -->
+          <div class="club-canvas-wrap">
+            <canvas id="clubCardCanvas" height="196"></canvas>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+            <button type="button" class="btn btn-primary" onclick="App.openSubScreen({type:'club-rewards'})">🎁 Trocar Pontos</button>
+            <button type="button" class="btn btn-dark" onclick="App.openSubScreen({type:'club-statement'})">📄 Ver Extrato</button>
+          </div>
+
+          <div class="card">
+            <div style="font-size:13px;font-weight:800;margin-bottom:4px;">Categorias de Fidelidade</div>
+            <div style="font-size:11.5px;color:var(--muted);">Compre informando seu CPF ou QR Code para subir de nível</div>
+            <div class="tier-grid">
+              <div class="tier-pill">🥉 Bronze<small>0 pts</small></div>
+              <div class="tier-pill">🥈 Prata<small>500 pts</small></div>
+              <div class="tier-pill current">🥇 Ouro<small>1.000 pts</small></div>
+              <div class="tier-pill">💎 Diamante<small>2.000 pts</small></div>
+            </div>
+          </div>
+
+          <div class="sec-head">
+            <h3>Campanhas Pontos em Dobro</h3>
+          </div>
+
+          <div class="card" style="margin-bottom:9px;border-left:4px solid var(--orange);cursor:pointer;" onclick="App.openSubScreen({type:'offer-detail', id:1})">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:13.5px;">⚡ Semana do Pedreiro (2x Pontos)</strong>
+              <span class="badge-sponsored">Ativa</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-top:4px;">Compras de cimento, argamassa e revestimentos valem o dobro de pontos até domingo.</p>
+          </div>
+
+          <div class="card" style="border-left:4px solid var(--ink);">
+            <strong style="font-size:13.5px;">🤝 Indique um Profissional (+150 pts)</strong>
+            <p style="font-size:12px;color:var(--muted);margin-top:4px;">Indique colegas de obra. Assim que o cadastro for aprovado pela loja, você recebe 150 pontos bônus.</p>
+            <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="App.toast('Link de indicação copiado! (Simulação)')">Copiar meu link de indicação</button>
+          </div>
+        </div>
+      `;
+
+          drawClubCardCanvas(document.getElementById('clubCardCanvas'));
+        },
+
+        openQrModal() {
+          this.openAppModal(`
+        <div style="text-align:center;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="font-size:15.5px;font-weight:800;">Identificação no Caixa</h3>
+            <button type="button" class="back-btn" onclick="App.closeAppModal()">✕</button>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Apresente este QR Code ao vendedor do <strong>Armazém Home Center</strong> para pontuar automaticamente:</p>
+          <div style="display:inline-block;padding:12px;background:#fff;border:2px solid var(--line);border-radius:16px;">
+            <canvas id="modalQrCanvas" width="190" height="190"></canvas>
+          </div>
+          <div style="font-family:monospace;font-size:14px;font-weight:800;margin-top:10px;color:var(--ink);">${esc(state.user.code)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">CPF: ${esc(state.user.cpf)} • Saldo: ${state.user.points.toLocaleString('pt-BR')} pts</div>
+          <button type="button" class="btn btn-primary btn-block" onclick="App.simulateStorePurchase()">⚡ Simular Compra de R$ 500 (+50 pts)</button>
+        </div>
+      `);
+          drawQrCanvas(document.getElementById('modalQrCanvas'), state.user.code + ':' + state.user.cpf);
+        },
+
+        simulateStorePurchase() {
+          state.user.points += 50;
+          state.adminMetrics.pointsDistributed += 50;
+          state.statement.unshift({
+            id: Date.now(),
+            date: 'Agora mesmo',
+            desc: 'Compra simulada no Caixa Armazém (R$ 500)',
+            pts: +50,
+            type: 'credit'
+          });
+          this.closeAppModal();
+          this.renderMobile();
+          this.toast('🎉 +50 pontos creditados no Clube Armazém PRO!');
+        },
+
+        /* ---------------- TELA 6: RECOMPENSAS & RESGATE ---------------- */
+        renderClubRewards(vp) {
+          vp.innerHTML = `
+        <div class="sub-header">
+          <button type="button" class="back-btn" onclick="App.openSubScreen(null)">←</button>
+          <h3 style="flex:1;">Trocar Pontos</h3>
+          <span class="badge-sponsored">${state.user.points.toLocaleString('pt-BR')} pts</span>
+        </div>
+        <div class="app-pad">
+          ${state.rewards.map(r => {
+            const canRedeem = state.user.points >= r.pts;
+            return `
+              <div class="card" style="margin-bottom:10px;">
+                <div style="display:flex;gap:12px;align-items:flex-start;">
+                  <div style="width:46px;height:46px;border-radius:12px;background:var(--orange-soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${r.icon}</div>
+                  <div style="flex:1;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <strong style="font-size:13.5px;">${esc(r.title)}</strong>
+                      <span class="badge-sponsored">${esc(r.tag)}</span>
+                    </div>
+                    <p style="font-size:12px;color:var(--muted);margin:4px 0 8px;line-height:1.4;">${esc(r.desc)}</p>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <div>
+                        <strong style="font-size:14px;color:var(--orange-dark);">${r.pts} pontos</strong>
+                        <div style="font-size:10.5px;color:var(--muted);">${esc(r.validity)}</div>
+                      </div>
+                      <button type="button" class="btn btn-sm ${canRedeem ? 'btn-primary' : 'btn-outline'}" ${canRedeem ? '' : 'disabled style="opacity:0.5;cursor:not-allowed;"'} onclick="App.redeemReward(${r.id})">
+                        ${canRedeem ? 'Resgatar' : 'Pontos insuf.'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+        },
+
+        redeemReward(rewardId) {
+          const r = state.rewards.find(x => x.id === rewardId);
+          if (!r || state.user.points < r.pts) return;
+          state.user.points -= r.pts;
+          state.adminMetrics.pointsRedeemed += r.pts;
+          const coupon = 'ARMZ-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+          state.statement.unshift({
+            id: Date.now(),
+            date: 'Agora mesmo',
+            desc: `Resgate: ${r.title} (${coupon})`,
+            pts: -r.pts,
+            type: 'debit'
+          });
+          this.renderMobile();
+          this.openAppModal(`
+        <div style="text-align:center;">
+          <div style="font-size:44px;margin-bottom:6px;">🎉</div>
+          <h3 style="font-size:17px;font-weight:900;">Recompensa Resgatada!</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">Apresente este código no caixa do <strong>Armazém Home Center</strong>:</p>
+          <div style="background:var(--orange-soft);border:2px dashed var(--orange);border-radius:14px;padding:14px;font-family:monospace;font-size:22px;font-weight:900;color:var(--orange-dark);letter-spacing:0.08em;">
+            ${coupon}
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);margin:10px 0 14px;">-${r.pts} pts descontados • Novo saldo: <strong>${state.user.points.toLocaleString('pt-BR')} pts</strong> (Simulação)</p>
+          <button type="button" class="btn btn-dark btn-block" onclick="App.closeAppModal()">Fechar</button>
+        </div>
+      `);
+        },
+
+        /* ---------------- TELA 7: EXTRATO DE PONTOS ---------------- */
+        renderClubStatement(vp) {
+          vp.innerHTML = `
+        <div class="sub-header">
+          <button type="button" class="back-btn" onclick="App.openSubScreen(null)">←</button>
+          <h3 style="flex:1;">Extrato de Pontos</h3>
+          <strong style="font-size:13px;color:var(--orange-dark);">${state.user.points.toLocaleString('pt-BR')} pts</strong>
+        </div>
+        <div class="app-pad">
+          <div class="card">
+            ${state.statement.map(s => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);">
+                <div>
+                  <div style="font-size:12.5px;font-weight:700;color:var(--ink);">${esc(s.desc)}</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">${esc(s.date)}</div>
+                </div>
+                <strong style="font-size:13.5px;white-space:nowrap;color:${s.pts > 0 ? 'var(--green)' : 'var(--red)'};">
+                  ${s.pts > 0 ? '+' + s.pts : s.pts} pts
+                </strong>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+        },
+
+        /* ---------------- TELA 8 & 9: OFERTAS & DETALHE ---------------- */
+        renderOffers(vp) {
+          const f = state.offerFilter;
+          let list = state.offers;
+          if (f === 'pro') list = list.filter(o => o.proOnly);
+          else if (f !== 'all') list = list.filter(o => o.category === f);
+
+          vp.innerHTML = `
+        <div class="app-header">
+          <div class="app-greeting"><small>Central de Campanhas da Loja</small><h2>Ofertas &amp; Novidades</h2></div>
+        </div>
+        <div class="app-pad">
+          <div class="chips-scroll" style="padding-top:0;margin-bottom:10px;">
+            ${[
+              ['all', '🔥 Todas'],
+              ['pro', '🏆 Exclusivo PRO'],
+              ['Obra Bruta', '🧱 Obra Bruta'],
+              ['Ferramentas', '🔧 Ferramentas'],
+              ['Pisos', '⬜ Pisos'],
+              ['Eventos', '☕ Eventos']
+            ].map(([id, label]) => `
+              <button type="button" class="chip ${f === id ? 'active' : ''}" onclick="App.setOfferFilter('${id}')">${label}</button>
+            `).join('')}
+          </div>
+
+          ${list.map(o => this.renderOfferCardHtml(o)).join('')}
+        </div>
+      `;
+          this.hydrateVisualCanvases(vp);
+        },
+
+        setOfferFilter(val) {
+          state.offerFilter = val;
+          this.renderMobile();
+        },
+
+        renderOfferCardHtml(o) {
+          return `
+        <div class="offer-card" onclick="App.openSubScreen({type:'offer-detail', id:${o.id}})">
+          <div class="offer-visual">
+            <canvas data-visual-theme="${esc(o.theme)}"></canvas>
+            <div class="offer-visual-content">
+              <span class="hero-tag" style="margin:0;">${esc(o.badge)}</span>
+              <span style="font-size:11px;font-weight:700;background:rgba(0,0,0,0.55);padding:3px 8px;border-radius:999px;">${esc(o.validity)}</span>
+            </div>
+          </div>
+          <div class="offer-body">
+            <div style="font-size:14.5px;font-weight:800;">${esc(o.title)}</div>
+            <div style="font-size:12px;color:var(--muted);margin:2px 0 8px;">${esc(o.subtitle)}</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+              <div>
+                <div class="price-old">${esc(o.oldPrice)}</div>
+                <div class="price-new">${esc(o.newPrice)} <span>${esc(o.unit)}</span></div>
+              </div>
+              <span class="btn btn-outline btn-sm">Ver oferta →</span>
+            </div>
+          </div>
+        </div>
+      `;
+        },
+
+        renderOfferDetail(vp, id) {
+          const o = state.offers.find(x => x.id === id);
+          if (!o) return this.navigate('offers');
+
+          vp.innerHTML = `
+        <div class="sub-header">
+          <button type="button" class="back-btn" onclick="App.openSubScreen(null)">←</button>
+          <h3>Detalhes da Campanha</h3>
+        </div>
+        <div class="app-pad">
+          <div class="offer-card" style="cursor:default;">
+            <div class="offer-visual" style="height:140px;">
+              <canvas data-visual-theme="${esc(o.theme)}"></canvas>
+              <div class="offer-visual-content">
+                <span class="hero-tag" style="margin:0;">${esc(o.badge)}</span>
+                <span style="font-size:11px;font-weight:700;background:rgba(0,0,0,0.6);padding:4px 9px;border-radius:999px;">${esc(o.validity)}</span>
+              </div>
+            </div>
+            <div class="offer-body">
+              <h2 style="font-size:18px;font-weight:900;">${esc(o.title)}</h2>
+              <p style="font-size:13px;color:var(--muted);margin:4px 0 12px;">${esc(o.subtitle)}</p>
+              <div class="price-old">${esc(o.oldPrice)}</div>
+              <div class="price-new" style="font-size:24px;color:var(--orange-dark);">${esc(o.newPrice)} <span>${esc(o.unit)}</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:10px;">
+            <h4 style="font-size:13.5px;font-weight:800;margin-bottom:8px;">Itens participantes</h4>
+            <ul style="padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--ink-2);">
+              ${o.products.map(p => `<li>${esc(p)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <h4 style="font-size:13.5px;font-weight:800;margin-bottom:5px;">Condições &amp; Validade</h4>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;">${esc(o.conditions)}</p>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" onclick="App.toast('Oferta ativada na sua conta! Apresente no caixa.')">
+            ✓ Ativar Oferta no Meu App
+          </button>
+        </div>
+      `;
+          this.hydrateVisualCanvases(vp);
+        },
+
+        /* ---------------- TELA 10: NOTIFICAÇÕES ---------------- */
+        renderNotifications(vp) {
+          state.notifications.forEach(n => n.unread = false);
+          vp.innerHTML = `
+        <div class="sub-header">
+          <button type="button" class="back-btn" onclick="App.openSubScreen(null)">←</button>
+          <h3>Central de Notificações</h3>
+        </div>
+        <div class="app-pad">
+          ${state.notifications.map(n => `
+            <div class="card" style="margin-bottom:9px;cursor:pointer;border-left:4px solid var(--orange);" onclick="App.openNotificationTarget('${n.targetType}', ${n.targetId || 0})">
+              <div style="display:flex;justify-content:space-between;gap:8px;">
+                <strong style="font-size:13px;">${esc(n.title)}</strong>
+                <small style="font-size:10.5px;color:var(--muted);white-space:nowrap;">${esc(n.time)}</small>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45;">${esc(n.body)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+        },
+
+        openNotificationTarget(type, id) {
+          if (type === 'offer' && id) {
+            state.currentTab = 'offers';
+            this.openSubScreen({ type: 'offer-detail', id });
+          } else if (type === 'club') {
+            this.navigate('club');
+          }
+        },
+
+        renderFavorites(vp) {
+          const favs = state.professionals.filter(p => state.favorites.includes(p.id));
+          vp.innerHTML = `
+        <div class="sub-header">
+          <button type="button" class="back-btn" onclick="App.openSubScreen(null)">←</button>
+          <h3>Profissionais Favoritos</h3>
+        </div>
+        <div class="app-pad">
+          ${favs.length === 0
+              ? `<div class="card" style="text-align:center;padding:24px;">Você ainda não favoritou nenhum profissional.</div>`
+              : favs.map(p => this.renderProCardHtml(p)).join('')}
+        </div>
+      `;
+        },
+
+        /* ---------------- TELA 11: MINHA CONTA ---------------- */
+        renderAccount(vp) {
+          const isPro = state.userRole === 'pro';
+          const name = isPro ? state.user.name : state.user.clientName;
+          const p = state.user.prefs;
+
+          vp.innerHTML = `
+        <div class="app-header">
+          <div class="app-greeting"><small>Perfil &amp; Preferências</small><h2>Minha Conta</h2></div>
+        </div>
+        <div class="app-pad">
+          <div class="card" style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div class="pro-avatar" style="background:linear-gradient(135deg, var(--orange), #181917);">${initials(name)}</div>
+            <div style="flex:1;">
+              <div style="font-size:15px;font-weight:800;">${esc(name)}</div>
+              <div style="font-size:12px;color:var(--muted);">${esc(state.user.neighborhood)}, ${esc(state.user.city)}</div>
+              <span class="badge-sponsored" style="margin-top:4px;display:inline-block;">${isPro ? '★ Profissional • Clube Ouro' : '🏠 Conta Cliente'}</span>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;padding:6px 14px;">
+            <button type="button" class="toggle-row" style="width:100%;" onclick="App.openSubScreen({type:'favorites'})">
+              <span style="font-size:13px;font-weight:700;">❤️ Profissionais Favoritos</span>
+              <span style="font-size:12px;color:var(--muted);">${state.favorites.length} salvos →</span>
+            </button>
+            <button type="button" class="toggle-row" style="width:100%;" onclick="App.openSubScreen({type:'notifications'})">
+              <span style="font-size:13px;font-weight:700;">🔔 Histórico de Notificações</span>
+              <span style="font-size:12px;color:var(--muted);">${state.notifications.length} →</span>
+            </button>
+            <button type="button" class="toggle-row" style="width:100%;" onclick="App.openSubScreen({type:'pro-register'})">
+              <span style="font-size:13px;font-weight:700;">👷 Cadastrar-se como Profissional</span>
+              <span style="font-size:12px;color:var(--orange-dark);font-weight:700;">Abrir →</span>
+            </button>
+          </div>
+
+          <div class="card" style="margin-bottom:12px;">
+            <h4 style="font-size:13.5px;font-weight:800;margin-bottom:4px;">Preferências de Comunicação</h4>
+            <p style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Escolha quais avisos do Armazém deseja receber:</p>
+            ${[
+              ['promos', 'Promoções e ofertas semanais'],
+              ['club', 'Campanhas e pontos do Clube PRO'],
+              ['events', 'Eventos e cafés da manhã na loja'],
+              ['news', 'Novidades em pisos e tintas']
+            ].map(([k, label]) => `
+              <div class="toggle-row">
+                <span style="font-size:12.5px;font-weight:600;">${label}</span>
+                <button type="button" class="switch ${p[k] ? 'on' : ''}" onclick="App.togglePref('${k}')" aria-label="${label}"></button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card" style="font-size:12px;color:var(--muted);line-height:1.5;">
+            <strong style="color:var(--ink);">Privacidade &amp; LGPD:</strong> Seus dados são usados conforme suas preferências. Termos de Uso, Política de Privacidade e solicitação de exclusão de conta ficam sempre acessíveis aqui.
+          </div>
+        </div>
+      `;
+        },
+
+        togglePref(key) {
+          state.user.prefs[key] = !state.user.prefs[key];
+          this.renderMobile();
+          this.toast('Preferência de notificação atualizada');
+        },
+
+        hydrateVisualCanvases(root) {
+          root.querySelectorAll('canvas[data-visual-theme]').forEach(c => {
+            drawThemeVisualCanvas(c, c.dataset.visualTheme);
+          });
+        },
+
+        /* =========================================================================
+           PAINEL ADMINISTRATIVO WEB DA LOJA (TELA 12 — FLUXO F)
+           ========================================================================= */
+        setAdminTab(tab) {
+          state.adminTab = tab;
+          document.querySelectorAll('.admin-nav-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.admin === tab);
+          });
+          this.renderAdmin();
+        },
+
+        updateAdminBadges() {
+          const pending = state.professionals.filter(p => p.status === 'pending').length;
+          const badge = document.getElementById('adminPendingBadge');
+          if (badge) {
+            badge.textContent = pending;
+            badge.style.display = pending > 0 ? 'inline-block' : 'none';
+          }
+        },
+
+        renderAdmin() {
+          this.updateAdminBadges();
+          const box = document.getElementById('adminContent');
+          if (!box) return;
+
+          const approvedCount = state.professionals.filter(p => p.status === 'approved').length;
+          const pendingCount = state.professionals.filter(p => p.status === 'pending').length;
+
+          if (state.adminTab === 'dash') {
+            box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 style="font-size:22px;font-weight:900;letter-spacing:-0.025em;">Dashboard Gerencial — Armazém Home Center</h2>
+              <p style="font-size:13px;color:var(--muted);">Visão em tempo real do ecossistema de profissionais, Clube PRO e campanhas.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="App.setAdminTab('campaigns')">📣 Nova Campanha / Push</button>
+          </div>
+
+          <div class="admin-kpi-grid">
+            <div class="admin-kpi">
+              <small>Usuários no App</small>
+              <strong>${state.adminMetrics.totalUsers.toLocaleString('pt-BR')}</strong>
+              <span>↑ +14% este mês</span>
+            </div>
+            <div class="admin-kpi">
+              <small>Profissionais Ativos</small>
+              <strong>${approvedCount}</strong>
+              <span style="color:${pendingCount > 0 ? '#b45309' : 'var(--green)'};">${pendingCount} aguardando aprovação</span>
+            </div>
+            <div class="admin-kpi">
+              <small>Participantes Clube PRO</small>
+              <strong>${state.adminMetrics.clubMembers}</strong>
+              <span>${state.adminMetrics.pointsDistributed.toLocaleString('pt-BR')} pts distribuídos</span>
+            </div>
+            <div class="admin-kpi">
+              <small>Pontos Resgatados</small>
+              <strong>${state.adminMetrics.pointsRedeemed.toLocaleString('pt-BR')}</strong>
+              <span>${state.adminMetrics.pushesSent} campanhas push enviadas</span>
+            </div>
+          </div>
+
+          <div class="admin-charts-grid">
+            <div class="admin-card" style="margin-bottom:0;">
+              <h3>Evolução do Clube PRO (Pontos Distribuídos vs. Resgatados)</h3>
+              <p class="admin-card-sub">Gráfico renderizado em HTML5 Canvas (em milhares de pontos)</p>
+              <canvas id="adminPointsChart" height="230" style="width:100%;display:block;"></canvas>
+              <div style="display:flex;gap:16px;font-size:12px;font-weight:700;margin-top:8px;">
+                <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ff7e00;margin-right:5px;"></i>Pontos Distribuídos</span>
+                <span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#181917;margin-right:5px;"></i>Pontos Resgatados</span>
+              </div>
+            </div>
+            <div class="admin-card" style="margin-bottom:0;">
+              <h3>Profissionais por Especialidade</h3>
+              <p class="admin-card-sub">Distribuição atual do catálogo público aprovado</p>
+              <canvas id="adminCatsChart" height="230" style="width:100%;display:block;"></canvas>
+            </div>
+          </div>
+        `;
+            requestAnimationFrame(() => {
+              drawAdminPointsChart(document.getElementById('adminPointsChart'));
+              drawAdminCategoriesChart(document.getElementById('adminCatsChart'));
+            });
+          }
+
+          else if (state.adminTab === 'pros') {
+            box.innerHTML = `
+          <div class="admin-card">
+            <h3>Gestão e Aprovação de Profissionais</h3>
+            <p class="admin-card-sub">Aprove cadastros pendentes para liberá-los imediatamente no Catálogo do App Mobile com Selo Verificado.</p>
+            <div style="overflow-x:auto;">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Profissional</th>
+                    <th>Especialidade</th>
+                    <th>Cidade / Bairro</th>
+                    <th>Status</th>
+                    <th>Destaque</th>
+                    <th style="text-align:right;">Ações</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.professionals.map(p => `
+                    <tr>
+                      <td><strong>${esc(p.name)}</strong><div style="font-size:11.5px;color:var(--muted);">⭐ ${p.rating.toFixed(1)} (${p.reviewsCount} aval.)</div></td>
+                      <td>${esc(p.specialty)}</td>
+                      <td>${esc(p.neighborhood)}, ${esc(p.city)}</td>
+                      <td>
+                        ${p.status === 'approved'
+                ? `<span class="status-pill st-approved">✓ Aprovado ${p.verified ? '• Verificado' : ''}</span>`
+                : `<span class="status-pill st-pending">⏳ Pendente</span>`}
+                      </td>
+                      <td>${p.sponsored ? `<span class="badge-sponsored">Patrocinado</span>` : '<span style="color:var(--muted);font-size:12px;">Orgânico</span>'}</td>
+                      <td style="text-align:right;white-space:nowrap;">
+                        ${p.status === 'pending'
+                ? `<button type="button" class="btn btn-primary btn-sm" onclick="App.adminApprovePro(${p.id})">✓ Aprovar &amp; Verificar</button>`
+                : `<button type="button" class="btn btn-outline btn-sm" onclick="App.adminToggleSponsor(${p.id})">${p.sponsored ? 'Remover Destaque' : 'Destacar Perfil'}</button>`}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+          }
+
+          else if (state.adminTab === 'club') {
+            box.innerHTML = `
+          <div class="admin-card">
+            <h3>Regras Configuráveis do Clube Armazém PRO</h3>
+            <p class="admin-card-sub">A loja define livremente a conversão de compras em pontos e os benefícios de cada nível.</p>
+            <table class="admin-table">
+              <thead><tr><th>Valor em Compras</th><th>Pontos Creditados</th><th>Campanha 2x (Dobro)</th></tr></thead>
+              <tbody>
+                <tr><td>R$ 100,00</td><td><strong>10 pontos</strong></td><td style="color:var(--orange-dark);font-weight:800;">20 pontos</td></tr>
+                <tr><td>R$ 500,00</td><td><strong>50 pontos</strong></td><td style="color:var(--orange-dark);font-weight:800;">100 pontos</td></tr>
+                <tr><td>R$ 1.000,00</td><td><strong>100 pontos</strong></td><td style="color:var(--orange-dark);font-weight:800;">200 pontos</td></tr>
+                <tr><td>R$ 5.000,00</td><td><strong>500 pontos</strong></td><td style="color:var(--orange-dark);font-weight:800;">1.000 pontos</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-card">
+            <h3>Creditar Pontos Manualmente (Teste ao Vivo no App)</h3>
+            <p class="admin-card-sub">Simule o crédito de uma compra para <strong>${esc(state.user.name)}</strong> (Saldo atual: <strong>${state.user.points.toLocaleString('pt-BR')} pts</strong>).</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="App.adminCreditPoints(100, 'Compra R$ 1.000 no Armazém')">+100 pts (Compra R$ 1.000)</button>
+              <button type="button" class="btn btn-dark btn-sm" onclick="App.adminCreditPoints(250, 'Bônus Semana do Profissional')">+250 pts (Bônus Campanha)</button>
+            </div>
+          </div>
+        `;
+          }
+
+          else if (state.adminTab === 'campaigns') {
+            box.innerHTML = `
+          <div class="admin-charts-grid" style="grid-template-columns:1.25fr 1fr;">
+            <div class="admin-card" style="margin-bottom:0;">
+              <h3>Disparar Campanha &amp; Notificação Push</h3>
+              <p class="admin-card-sub">Crie uma mensagem segmentada e clique em enviar para ver o Push aparecer ao vivo no celular!</p>
+              <form onsubmit="App.adminSendPush(event)">
+                <div class="field">
+                  <label>Título da Notificação</label>
+                  <input id="admPushTitle" required value="🔥 Pontos em Dobro hoje no Armazém!" oninput="App.syncPushPreview()">
+                </div>
+                <div class="field">
+                  <label>Mensagem</label>
+                  <textarea id="admPushBody" rows="3" required oninput="App.syncPushPreview()">Passou no Armazém Home Center hoje? Todo pedido em tintas e ferramentas rende 2x pontos no Clube PRO!</textarea>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="field">
+                    <label>Segmentação de Público</label>
+                    <select id="admPushAudience">
+                      <option>Todos os usuários (2.840)</option>
+                      <option>Participantes do Clube PRO (612)</option>
+                      <option>Somente Pedreiros e Azulejistas</option>
+                      <option>Usuários em Olho d'Água das Flores e Região</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Agendamento</label>
+                    <select>
+                      <option>Enviar imediatamente</option>
+                      <option>Agendar para amanhã às 08h00</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">🚀 Enviar Push Simulado para o App Mobile</button>
+              </form>
+            </div>
+
+            <div class="admin-card" style="margin-bottom:0;">
+              <h3>Prévia no Celular do Cliente</h3>
+              <p class="admin-card-sub">Visualização instantânea antes do disparo</p>
+              <div class="push-preview-box">
+                <div style="font-size:11px;color:#9a9b94;text-align:center;margin-bottom:14px;">Tela de Bloqueio • Agora</div>
+                <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,126,0,0.45);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start;">
+                  <svg style="width:32px;height:32px;border-radius:8px;flex-shrink:0;" viewBox="0 0 64 64">
+                    <rect width="64" height="64" rx="12" fill="#232420"/>
+                    <path d="M32 8 58 51H6L32 8Zm0 18-10 18h20L32 26Z" fill="#ff7e00" fill-rule="evenodd"/>
+                  </svg>
+                  <div>
+                    <strong id="prevPushTitle" style="font-size:12.5px;color:#ffb366;display:block;">🔥 Pontos em Dobro hoje no Armazém!</strong>
+                    <p id="prevPushBody" style="font-size:12px;color:#eee;margin-top:3px;line-height:1.4;">Passou no Armazém Home Center hoje? Todo pedido em tintas e ferramentas rende 2x pontos no Clube PRO!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+          }
+        },
+
+        adminToast(msg) {
+          const el = document.getElementById('adminToast');
+          if (!el) return;
+          el.textContent = msg;
+          el.classList.add('show');
+          clearTimeout(this._adminToastTimer);
+          this._adminToastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+        },
+
+        adminApprovePro(id) {
+          const p = state.professionals.find(x => x.id === id);
+          if (!p) return;
+          p.status = 'approved';
+          p.verified = true;
+          this.renderAdmin();
+          this.adminToast(`✅ ${p.name} foi aprovado com Selo Verificado e já aparece no Catálogo do App Mobile!`);
+        },
+
+        adminToggleSponsor(id) {
+          const p = state.professionals.find(x => x.id === id);
+          if (!p) return;
+          p.sponsored = !p.sponsored;
+          this.renderAdmin();
+          this.adminToast(p.sponsored
+            ? `⭐ ${p.name} agora aparece em Destaque Patrocinado no catálogo.`
+            : `Destaque removido do perfil de ${p.name}.`);
+        },
+
+        adminCreditPoints(pts, desc) {
+          state.user.points += pts;
+          state.adminMetrics.pointsDistributed += pts;
+          state.statement.unshift({ id: Date.now(), date: 'Agora mesmo', desc, pts: +pts, type: 'bonus' });
+          this.renderAdmin();
+          this.triggerSimulatedPush(`🎉 Você ganhou +${pts} pontos no Clube!`, `${desc}. Novo saldo: ${state.user.points.toLocaleString('pt-BR')} pontos.`, 'club', null);
+        },
+
+        syncPushPreview() {
+          const t = document.getElementById('admPushTitle')?.value || '';
+          const b = document.getElementById('admPushBody')?.value || '';
+          document.getElementById('prevPushTitle').textContent = t;
+          document.getElementById('prevPushBody').textContent = b;
+        },
+
+        adminSendPush(e) {
+          e.preventDefault();
+          const title = document.getElementById('admPushTitle').value.trim();
+          const body = document.getElementById('admPushBody').value.trim();
+          state.adminMetrics.pushesSent += 1;
+          this.triggerSimulatedPush(title, body, 'offer', 2);
+        }
+      };
+
+      window.App = App;
+      document.addEventListener('DOMContentLoaded', () => App.init());
+    })();
+  </script>
+</body>
+
+</html>
