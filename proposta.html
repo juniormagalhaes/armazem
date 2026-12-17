@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta Comercial — Aplicativo Armazém Home Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange: #ff7e00;
+      --orange-dark: #d96600;
+      --orange-soft: #fff2e5;
+      --ink: #181917;
+      --ink-2: #2f302c;
+      --muted: #6c6d66;
+      --paper: #f6f5f2;
+      --white: #ffffff;
+      --line: #e7e6e1;
+      --green: #15803d;
+      --green-soft: #e8f7ee;
+      --shadow: 0 10px 30px rgba(24, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra superior interativa (oculta na impressão/PDF) */
+    .top-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #171714;
+      border-top: 3px solid var(--orange);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toolbar-left span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e9e9e3;
+    }
+
+    .toolbar-left small {
+      font-size: 11.5px;
+      color: #a1a29b;
+      display: block;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #171714;
+    }
+    .btn-primary:hover { background: #ff8f22; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f3f3ef;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-ghost.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    /* Container principal da proposta */
+    .sheet {
+      max-width: 1060px;
+      margin: 28px auto 52px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 22px 60px rgba(24, 25, 23, 0.08);
+      overflow: hidden;
+    }
+
+    /* Cabeçalho da Proposta */
+    .prop-header {
+      background:
+        radial-gradient(circle at 90% 15%, rgba(255, 126, 0, 0.25), transparent 42%),
+        linear-gradient(145deg, #141512 0%, #22231f 100%);
+      color: #fff;
+      padding: 40px 42px 36px;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .prop-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand-lockup strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-lockup small {
+      display: block;
+      font-size: 12px;
+      color: #b4b5ad;
+    }
+
+    .prop-meta-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #e6e6e0;
+      text-align: right;
+    }
+    .prop-meta-pill strong { color: #ffb870; display: block; font-size: 12.5px; }
+
+    .prop-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffb870;
+      background: rgba(255, 126, 0, 0.16);
+      border: 1px solid rgba(255, 126, 0, 0.42);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .prop-header h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .prop-header h1 span { color: var(--orange); }
+
+    .prop-header p {
+      font-size: 14.5px;
+      color: #cfd0c9;
+      max-width: 760px;
+    }
+
+    /* Corpo da proposta */
+    .prop-body {
+      padding: 36px 42px 42px;
+    }
+
+    .sec {
+      margin-bottom: 38px;
+    }
+    .sec:last-child { margin-bottom: 0; }
+
+    .sec-head {
+      margin-bottom: 18px;
+    }
+    .sec-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange-dark);
+      margin-bottom: 4px;
+    }
+    .sec-head h2 {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .sec-head p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Banner de destaque de edição */
+    .edit-hint {
+      display: none;
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      color: var(--green);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    body.editing-mode .edit-hint { display: block; }
+    body.editing-mode [data-editable] {
+      outline: 2px dashed rgba(255, 126, 0, 0.7);
+      outline-offset: 2px;
+      border-radius: 6px;
+      background: rgba(255, 242, 229, 0.45);
+      cursor: text;
+    }
+
+    /* Cards das 3 opções da Fase 1 */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .plan-card.recommended {
+      background: linear-gradient(180deg, #fffaf4 0%, #ffffff 42%);
+      border: 2px solid var(--orange);
+      box-shadow: 0 16px 36px rgba(255, 126, 0, 0.14);
+    }
+
+    .plan-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: #e9e8e3;
+      color: var(--ink-2);
+    }
+
+    .plan-card.recommended .plan-badge {
+      background: var(--orange);
+      color: #171714;
+    }
+
+    .plan-card h3 {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      margin-bottom: 4px;
+    }
+
+    .plan-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      min-height: 36px;
+    }
+
+    .plan-price-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .plan-card.recommended .plan-price-box {
+      border-color: rgba(255, 126, 0, 0.45);
+      background: #fff;
+    }
+
+    .plan-price-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .plan-price {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+    .plan-card.recommended .plan-price { color: var(--orange-dark); }
+
+    .plan-terms {
+      font-size: 12px;
+      color: var(--ink-2);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .plan-recurring {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .plan-recurring strong { color: var(--ink); }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .plan-features li {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.42;
+    }
+    .plan-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--orange-dark);
+      font-weight: 900;
+    }
+
+    .plan-ideal {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(24, 25, 23, 0.04);
+      padding: 9px 11px;
+      border-radius: 10px;
+      line-height: 1.4;
+    }
+    .plan-ideal strong { color: var(--ink); }
+
+    /* Tabela de Fases */
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink-2);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #fbfaf8; }
+
+    .phase-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      white-space: nowrap;
+    }
+
+    /* Grids auxiliares */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .info-list li {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.48;
+      display: flex;
+      gap: 8px;
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .milestone {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--orange);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .milestone strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--orange-dark);
+      margin-bottom: 2px;
+    }
+    .milestone b {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .milestone span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .callout-roi {
+      background: linear-gradient(135deg, #181917, #272824);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      border-left: 5px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .callout-roi h3 {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffb870;
+      margin-bottom: 4px;
+    }
+    .callout-roi p {
+      font-size: 13px;
+      color: #d6d7d0;
+      max-width: 720px;
+    }
+
+    /* Bloco de aprovação / assinatura */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sign-box {
+      padding-top: 26px;
+    }
+    .sign-line {
+      border-top: 1.5px solid var(--ink);
+      padding-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .sign-line small {
+      display: block;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .prop-footer {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      padding: 16px 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      .plans-grid,
+      .grid-2,
+      .milestone-grid,
+      .sign-grid {
+        grid-template-columns: 1fr;
+      }
+      .prop-header, .prop-body, .prop-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .sheet {
+        margin: 14px;
+        border-radius: 16px;
+      }
+    }
+
+    /* Impressão / Exportação para PDF limpa */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-toolbar,
+      .edit-hint {
+        display: none !important;
+      }
+      .sheet {
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+      }
+      .prop-header { padding: 24px 26px 22px; }
+      .prop-body { padding: 22px 26px; }
+      .sec { margin-bottom: 22px; }
+      .plan-card, .info-card, .milestone, .callout-roi, tr {
+        break-inside: avoid;
+      }
+      .page-break {
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de Ferramentas do Apresentador (não sai no PDF) -->
+  <div class="top-toolbar">
+    <div class="toolbar-left">
+      <svg style="width:28px;height:28px;border-radius:7px;" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="12" fill="#232420" />
+        <path d="M32 8 58 51H6L32 8Zm0 18-10 18h20L32 26Z" fill="#ff7e00" fill-rule="evenodd" />
+      </svg>
+      <div>
+        <span>Proposta Comercial — Armazém Home Center App</span>
+        <small>Pronta para apresentação na reunião ou exportação em PDF</small>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <a href="https://juniormagalhaes.github.io/armazem/" target="_blank" rel="noopener" class="btn btn-ghost">📱 Abrir Protótipo Online</a>
+      <button type="button" class="btn btn-ghost" id="btnEditToggle" onclick="toggleEditMode()">
+        ✏️ Editar Valores / Textos
+      </button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">
+        🖨️ Salvar em PDF / Imprimir
+      </button>
+    </div>
+  </div>
+
+  <!-- Documento da Proposta -->
+  <main class="sheet">
+
+    <!-- Cabeçalho -->
+    <header class="prop-header">
+      <div class="prop-header-top">
+        <div class="brand-lockup">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="12" fill="#232420" />
+            <path d="M32 8 58 51H6L32 8Zm0 18-10 18h20L32 26Z" fill="#ff7e00" fill-rule="evenodd" />
+          </svg>
+          <div>
+            <strong>Armazém Home Center</strong>
+            <small data-editable>Olho d'Água das Flores e Região • AL</small>
+          </div>
+        </div>
+
+        <div class="prop-meta-pill">
+          <strong data-editable>Proposta #01/2026</strong>
+          <span data-editable>Validade: 15 dias</span>
+        </div>
+      </div>
+
+      <span class="prop-eyebrow">Proposta Comercial &amp; Plano de Implantação</span>
+      <h1>Aplicativo Próprio <span>Armazém Home Center</span></h1>
+      <p data-editable>
+        Desenvolvimento e implantação do ecossistema digital composto por <strong>Catálogo Regional de Profissionais</strong>, <strong>Clube de Pontos Armazém PRO</strong>, <strong>Central de Ofertas com Notificações Push</strong> e <strong>Painel Web Administrativo</strong> para gestão completa pela loja.
+      </p>
+      <div style="margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,126,0,0.4);padding:8px 14px;border-radius:10px;font-size:12.5px;flex-wrap:wrap;">
+        <span style="color:#cfd0c9;">📱 Protótipo interativo online:</span>
+        <a href="https://juniormagalhaes.github.io/armazem/" target="_blank" rel="noopener" style="color:#ffb870;font-weight:800;text-decoration:none;">https://juniormagalhaes.github.io/armazem/</a>
+      </div>
+    </header>
+
+    <div class="prop-body">
+      <div class="edit-hint">
+        ✏️ Modo de edição ativado: clique diretamente em qualquer valor, prazo ou texto destacado para personalizar antes de salvar o PDF. Quando terminar, clique novamente em "Concluir Edição".
+      </div>
+
+      <!-- SEÇÃO 1: 3 OPÇÕES DE INVESTIMENTO PARA A FASE 1 -->
+      <section class="sec">
+        <div class="sec-head">
+          <div class="sec-tag">Fase 1 — Lançamento (MVP Completo)</div>
+          <h2>Opções de Contratação para Começar</h2>
+          <p>Três formatos pensados para se adaptar ao momento e ao fluxo de caixa do Armazém Home Center.</p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- Opção 1 -->
+          <article class="plan-card">
+            <span class="plan-badge">Opção 1 • Entrada Enxuta</span>
+            <h3>Web App + Android</h3>
+            <p class="plan-sub" data-editable>Começo rápido para validar adesão na região com investimento reduzido.</p>
+
+            <div class="plan-price-box">
+              <div class="plan-price-label">Implantação (Fase 1)</div>
+              <div class="plan-price" data-editable>R$ 12.000</div>
+              <div class="plan-terms" data-editable>ou 3x de R$ 4.000 durante o projeto</div>
+              <div class="plan-recurring">
+                Manutenção &amp; Servidor: <strong data-editable>R$ 800/mês</strong>
+              </div>
+            </div>
+
+            <ul class="plan-features">
+              <li>App publicado na <strong>Google Play (Android)</strong> + versão Web App (PWA) para iPhone</li>
+              <li>Catálogo completo de profissionais com busca, filtros, WhatsApp e avaliações</li>
+              <li>Clube Armazém PRO com cartão digital, QR Code no caixa, extrato e resgate</li>
+              <li>Central de Ofertas e Notificações Push segmentadas</li>
+              <li>Painel Web da Loja para aprovações, pontos e campanhas</li>
+              <li>Prazo estimado: <strong data-editable>5 a 7 semanas</strong></li>
+            </ul>
+
+            <div class="plan-ideal">
+              <strong>Indicado para:</strong> lançar rápido em Olho d'Água das Flores e cidades vizinhas com menor investimento inicial.
+            </div>
+          </article>
+
+          <!-- Opção 2 (Recomendada) -->
+          <article class="plan-card recommended">
+            <span class="plan-badge">★ Opção 2 • Mais Recomendada</span>
+            <h3>App Completo (Android + iOS)</h3>
+            <p class="plan-sub" data-editable>Experiência oficial nas duas lojas de aplicativos com toda a força da marca.</p>
+
+            <div class="plan-price-box">
+              <div class="plan-price-label">Implantação (Fase 1)</div>
+              <div class="plan-price" data-editable>R$ 18.000</div>
+              <div class="plan-terms" data-editable>ou 4x de R$ 4.500 durante o projeto</div>
+              <div class="plan-recurring">
+                Manutenção &amp; Servidor: <strong data-editable>R$ 950/mês</strong>
+              </div>
+            </div>
+
+            <ul class="plan-features">
+              <li>App publicado oficialmente na <strong>Google Play (Android)</strong> e <strong>App Store (iPhone)</strong></li>
+              <li>Catálogo Regional de Profissionais + Selo Verificado + Solicitação de Orçamento</li>
+              <li>Clube Armazém PRO completo (níveis Bronze a Diamante, QR Code, cupons e extrato)</li>
+              <li>Push notifications nativas ilimitadas por cidade, categoria ou perfil</li>
+              <li>Painel Web da Loja com Dashboard, gráficos, gestão de cadastros e campanhas</li>
+              <li>Treinamento presencial/online para a equipe da loja + material QR para o balcão</li>
+              <li>Prazo estimado: <strong data-editable>6 a 10 semanas</strong></li>
+            </ul>
+
+            <div class="plan-ideal">
+              <strong>Indicado para:</strong> posicionamento premium do Armazém Home Center como líder digital da região.
+            </div>
+          </article>
+
+          <!-- Opção 3 -->
+          <article class="plan-card">
+            <span class="plan-badge">Opção 3 • Pacote Completo</span>
+            <h3>Fase 1 + Fase 2 (Tração)</h3>
+            <p class="plan-sub" data-editable>Lançamento já com monetização, campanhas com marcas e evolução mensal.</p>
+
+            <div class="plan-price-box">
+              <div class="plan-price-label">Implantação (Combo F1 + F2)</div>
+              <div class="plan-price" data-editable>R$ 24.500</div>
+              <div class="plan-terms" data-editable>ou 5x de R$ 4.900 durante o projeto</div>
+              <div class="plan-recurring">
+                Plano Evolutivo + Servidor: <strong data-editable>R$ 1.400/mês</strong>
+              </div>
+            </div>
+
+            <ul class="plan-features">
+              <li>Todo o escopo da <strong>Opção 2 (Android + iOS + Painel Admin)</strong></li>
+              <li><strong>Perfis Patrocinados</strong> no catálogo com controle de vigência (nova receita para a loja)</li>
+              <li><strong>Campanhas de Pontos em Dobro</strong> co-patrocinadas com marcas/fornecedores</li>
+              <li>Programa <strong>Indique um Profissional</strong> + Check-in de eventos/workshops via QR Code</li>
+              <li>Relatórios gerenciais avançados + suporte prioritário e melhorias mensais inclusas</li>
+              <li>Prazo estimado: <strong data-editable>9 a 12 semanas</strong></li>
+            </ul>
+
+            <div class="plan-ideal">
+              <strong>Indicado para:</strong> quem quer lançar no máximo potencial, já monetizando destaques e ações com fornecedores.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2: ROADMAP E VALORES POR FASE -->
+      <section class="sec">
+        <div class="sec-head">
+          <div class="sec-tag">Visão de Longo Prazo</div>
+          <h2>Investimento Estimado por Fase de Evolução</h2>
+          <p>As Fases 2 e 3 são opcionais e contratadas apenas quando a loja desejar expandir os resultados após o lançamento da Fase 1.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:17%;">Fase</th>
+                <th style="width:49%;">Entregas &amp; Funcionalidades</th>
+                <th style="width:15%;">Prazo</th>
+                <th style="width:19%;">Investimento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="phase-pill">Fase 1 • MVP</span></td>
+                <td>
+                  <strong>Lançamento da Plataforma Completa</strong><br />
+                  App Mobile, Catálogo de Profissionais, Clube Armazém PRO (crédito via QR/CPF no painel), Central de Ofertas &amp; Push e Painel Web Administrativo.
+                </td>
+                <td data-editable>6 a 10 sem.</td>
+                <td><strong data-editable>R$ 12.000 a R$ 18.000</strong><br /><small style="color:var(--muted);">conforme opção acima</small></td>
+              </tr>
+              <tr>
+                <td><span class="phase-pill">Fase 2 • Tração</span></td>
+                <td>
+                  <strong>Monetização &amp; Campanhas com Marcas Parceiras</strong><br />
+                  Perfis Patrocinados com controle de vigência, campanhas de Pontos em Dobro por marca/fornecedor, programa Indique um Profissional, check-in em eventos/workshops e relatórios avançados.
+                </td>
+                <td data-editable>3 a 5 sem.</td>
+                <td><strong data-editable>R$ 7.500</strong><br /><small style="color:var(--muted);">contratação sob demanda</small></td>
+              </tr>
+              <tr>
+                <td><span class="phase-pill">Fase 3 • Escala</span></td>
+                <td>
+                  <strong>Integração ERP / Caixa &amp; Orçamento de Materiais</strong><br />
+                  Integração automática com o sistema PDV/ERP da loja (crédito de pontos direto pela NF/CPF), envio de lista de materiais para orçamento rápido pelo app e automações de reengajamento.
+                </td>
+                <td data-editable>4 a 6 sem.</td>
+                <td><strong data-editable>R$ 12.000</strong><br /><small style="color:var(--muted);">*sujeito à API do ERP</small></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: SUSTENTAÇÃO MENSAL + CUSTOS DE TERCEIROS -->
+      <section class="sec">
+        <div class="grid-2">
+          <div class="info-card">
+            <h3>🛠️ Planos de Sustentação &amp; Suporte Mensal</h3>
+            <ul class="info-list">
+              <li><span>•</span><span><strong>Plano Essencial (<span data-editable>R$ 800 a R$ 950/mês</span>):</strong> hospedagem em servidor cloud, banco de dados com backup diário, infraestrutura de notificações Push, atualizações de compatibilidade Android/iOS e suporte técnico para a equipe da loja.</span></li>
+              <li><span>•</span><span><strong>Plano Evolutivo (<span data-editable>R$ 1.600/mês</span>):</strong> tudo do Essencial + até 8h/mês para novas melhorias, ajustes visuais, campanhas sazonais e atendimento prioritário.</span></li>
+              <li><span>•</span><span><em>A mensalidade só começa a ser cobrada após a entrega e entrada em operação do aplicativo.</em></span></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>🌐 Taxas Externas (Em Nome do Armazém)</h3>
+            <ul class="info-list">
+              <li><span>•</span><span><strong>Google Play Console (Android):</strong> <span data-editable>US$ 25 (taxa única)</span> — paga diretamente ao Google pela conta oficial da loja.</span></li>
+              <li><span>•</span><span><strong>Apple Developer Program (iOS):</strong> <span data-editable>US$ 99/ano</span> — paga diretamente à Apple (necessária apenas nas opções com iPhone nativo).</span></li>
+              <li><span>•</span><span><strong>Domínio e Propriedade:</strong> o aplicativo, a marca, a base de clientes e a base de profissionais pertencem 100% ao <strong>Armazém Home Center</strong>.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: CONDIÇÕES DE PAGAMENTO POR MARCO -->
+      <section class="sec">
+        <div class="sec-head">
+          <div class="sec-tag">Segurança para Ambos os Lados</div>
+          <h2>Condições de Pagamento por Entregas (Marcos)</h2>
+          <p>O pagamento acompanha o avanço real do projeto com entregas claras em cada etapa:</p>
+        </div>
+
+        <div class="milestone-grid">
+          <div class="milestone">
+            <strong data-editable>30%</strong>
+            <b>1º Marco — Início (Kickoff)</b>
+            <span>Na aprovação da proposta, definição final das regras do Clube PRO e início do desenvolvimento.</span>
+          </div>
+          <div class="milestone">
+            <strong data-editable>30%</strong>
+            <b>2º Marco — Versão de Testes</b>
+            <span>Na entrega do Painel Web Administrativo funcional e versão instalável de testes do App para validação.</span>
+          </div>
+          <div class="milestone">
+            <strong data-editable>40%</strong>
+            <b>3º Marco — Publicação &amp; Go-Live</b>
+            <span>Na publicação oficial nas lojas, entrega final e treinamento da equipe do Armazém Home Center.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5: ANCORAGEM DE RETORNO -->
+      <section class="sec">
+        <div class="callout-roi">
+          <div>
+            <h3>💡 Perspectiva de Retorno sobre o Investimento</h3>
+            <p data-editable>
+              Se o Clube Armazém PRO fidelizar apenas <strong>25 a 30 profissionais ativos</strong> na região direcionando obras de R$ 4.000/mês para o Armazém Home Center, isso representa mais de <strong>R$ 100.000/mês em vendas recorrentes influenciadas</strong> — além do alcance gratuito de ofertas via Push para milhares de clientes sem custo de anúncios.
+            </p>
+          </div>
+          <a href="https://juniormagalhaes.github.io/armazem/#simuladorImpacto" target="_blank" rel="noopener" class="btn btn-primary" style="white-space:nowrap;">
+            📊 Abrir Simulador Interativo
+          </a>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6: APROVAÇÃO E CONTATO -->
+      <section class="sec">
+        <div class="sec-head">
+          <div class="sec-tag">Próximo Passo</div>
+          <h2>Aprovação &amp; Início Imediato</h2>
+          <p data-editable>Após a escolha da opção desejada, realizamos a reunião de alinhamento das regras do Clube PRO e iniciamos o desenvolvimento em até 3 dias úteis.</p>
+        </div>
+
+        <div class="sign-grid">
+          <div class="sign-box">
+            <div class="sign-line">
+              <span data-editable>Responsável Técnico / Proponente</span>
+              <small data-editable>Contato / WhatsApp: (82) 99999-0000 • E-mail: contato@seuemail.com</small>
+            </div>
+          </div>
+          <div class="sign-box">
+            <div class="sign-line">
+              <span data-editable>De Acordo — Armazém Home Center</span>
+              <small data-editable>Opção escolhida: ( ) Opção 1 &nbsp; ( ) Opção 2 &nbsp; ( ) Opção 3 &nbsp;• Data: ___/___/2026</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="prop-footer">
+      <span>Proposta Comercial • Ecossistema Digital Armazém Home Center</span>
+      <span>Protótipo: <a href="https://juniormagalhaes.github.io/armazem/" target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:none;">juniormagalhaes.github.io/armazem</a></span>
+      <span data-editable>Olho d'Água das Flores — Alagoas</span>
+    </footer>
+  </main>
+
+  <script>
+    let editing = false;
+
+    function toggleEditMode() {
+      editing = !editing;
+      document.body.classList.toggle('editing-mode', editing);
+      document.querySelectorAll('[data-editable]').forEach(el => {
+        el.contentEditable = editing ? 'true' : 'false';
+      });
+      const btn = document.getElementById('btnEditToggle');
+      btn.classList.toggle('active', editing);
+      btn.textContent = editing ? '✓ Concluir Edição' : '✏️ Editar Valores / Textos';
+    }
+  </script>
+</body>
+</html>
