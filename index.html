@@ -1514,6 +1514,477 @@
     }
 
     /* =========================================================================
+       MODO 0: APRESENTAÇÃO EXECUTIVA & VANTAGENS (PITCH COMERCIAL)
+       ========================================================================= */
+    .stage-pitch {
+      display: none;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: calc(100vh - 58px);
+    }
+    .stage-pitch.active {
+      display: block;
+    }
+
+    .pitch-hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 126, 0, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(255, 126, 0, 0.14), transparent 38%),
+        linear-gradient(155deg, #121311 0%, #1c1d1a 55%, #161714 100%);
+      color: #fff;
+      padding: 54px 24px 62px;
+      border-bottom: 4px solid var(--orange);
+    }
+
+    .pitch-container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .pitch-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .pitch-badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 126, 0, 0.16);
+      border: 1px solid rgba(255, 126, 0, 0.45);
+      color: #ffb870;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .pitch-hero h2 {
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .pitch-hero h2 span {
+      color: var(--orange);
+    }
+
+    .pitch-hero-lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #cfd0c9;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .pitch-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pitch-hero-stats {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .pitch-hero-stat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .pitch-hero-stat-item:first-child { padding-top: 0; }
+    .pitch-hero-stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .pitch-stat-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 126, 0, 0.18);
+      border: 1px solid rgba(255, 126, 0, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .pitch-hero-stat-item strong {
+      display: block;
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .pitch-hero-stat-item p {
+      font-size: 12.5px;
+      color: #b7b8b0;
+      line-height: 1.45;
+    }
+
+    .pitch-section {
+      padding: 54px 24px;
+    }
+    .pitch-section.alt {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pitch-sec-head {
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+    .pitch-sec-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange-dark);
+      margin-bottom: 6px;
+    }
+    .pitch-sec-head h3 {
+      font-size: clamp(22px, 2.7vw, 31px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+    .pitch-sec-head p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .compare-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .compare-card.after {
+      border: 2px solid var(--orange);
+      background: linear-gradient(180deg, #fffaf4 0%, #ffffff 42%);
+    }
+    .compare-card h4 {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .compare-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .compare-list li {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .benefit-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .benefit-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 126, 0, 0.55);
+      box-shadow: 0 14px 32px rgba(24, 25, 23, 0.08);
+    }
+    .benefit-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-size: 21px;
+      margin-bottom: 14px;
+    }
+    .benefit-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 7px;
+      letter-spacing: -0.015em;
+    }
+    .benefit-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .flywheel-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .flywheel-canvas-wrap {
+      background: #181917;
+      border-radius: 22px;
+      padding: 18px;
+      border: 1px solid rgba(255, 126, 0, 0.35);
+      box-shadow: 0 18px 42px rgba(24, 25, 23, 0.16);
+    }
+
+    .win-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .win-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .win-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .win-card-top span {
+      font-size: 24px;
+    }
+    .win-card-top h4 {
+      font-size: 16px;
+      font-weight: 900;
+    }
+    .win-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .win-card li {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.48;
+      padding-left: 18px;
+      position: relative;
+    }
+    .win-card li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--orange-dark);
+      font-weight: 900;
+    }
+
+    .roi-box {
+      background: linear-gradient(145deg, #171815, #232420);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px;
+      border: 1px solid rgba(255, 126, 0, 0.38);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .roi-slider-group {
+      margin-bottom: 18px;
+    }
+    .roi-slider-group:last-child { margin-bottom: 0; }
+    .roi-slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 7px;
+      color: #d6d7d0;
+    }
+    .roi-slider-head strong {
+      color: #ffb870;
+      font-size: 14px;
+    }
+    .roi-range {
+      width: 100%;
+      accent-color: var(--orange);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .roi-results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .roi-kpi {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .roi-kpi.highlight {
+      grid-column: 1 / -1;
+      background: rgba(255, 126, 0, 0.16);
+      border-color: rgba(255, 126, 0, 0.55);
+    }
+    .roi-kpi small {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #b7b8b0;
+      font-weight: 700;
+    }
+    .roi-kpi strong {
+      display: block;
+      font-size: 25px;
+      font-weight: 900;
+      color: #fff;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+    .roi-kpi.highlight strong {
+      font-size: 31px;
+      color: #ffb870;
+    }
+    .roi-kpi span {
+      display: block;
+      font-size: 11.5px;
+      color: #c8c9c2;
+      margin-top: 4px;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .roadmap-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+    }
+    .roadmap-pill {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .roadmap-card.f1 .roadmap-pill {
+      background: var(--orange);
+    }
+    .roadmap-card h4 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .roadmap-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .demo-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .demo-jump-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 14px;
+      text-align: left;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow);
+    }
+    .demo-jump-btn:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+    .demo-jump-btn span {
+      font-size: 22px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .demo-jump-btn strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .demo-jump-btn small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 980px) {
+      .pitch-hero-grid,
+      .compare-grid,
+      .benefits-grid,
+      .flywheel-grid,
+      .win-grid,
+      .roi-box,
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .demo-jump-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .pitch-hero { padding: 32px 16px 38px; }
+      .pitch-section { padding: 34px 16px; }
+      .roi-box { padding: 18px; }
+      .roi-results-grid { grid-template-columns: 1fr; }
+      .demo-jump-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
      RESPONSIVO (NO CELULAR REAL, O APP OCUPA A TELA TODA SEM MOLDURA!)
      ========================================================================= */
     @media (max-width: 980px) {
@@ -1549,6 +2020,19 @@
     @media (max-width: 520px) {
       .presenter-bar {
         padding: 8px 12px;
+      }
+
+      .mode-tabs {
+        width: 100%;
+        overflow-x: auto;
+      }
+
+      .mode-tab {
+        flex: 1;
+        justify-content: center;
+        white-space: nowrap;
+        padding: 7px 10px;
+        font-size: 11.5px;
       }
 
       .demo-pill,
@@ -1599,11 +2083,14 @@
     </div>
 
     <div class="mode-tabs" role="tablist">
-      <button type="button" class="mode-tab active" id="modeBtnMobile" onclick="App.setPresenterMode('mobile')">
-        📱 App Mobile (Cliente / Profissional)
+      <button type="button" class="mode-tab active" id="modeBtnPitch" onclick="App.setPresenterMode('pitch')">
+        🎯 Apresentação &amp; Vantagens
+      </button>
+      <button type="button" class="mode-tab" id="modeBtnMobile" onclick="App.setPresenterMode('mobile')">
+        📱 App Mobile
       </button>
       <button type="button" class="mode-tab" id="modeBtnAdmin" onclick="App.setPresenterMode('admin')">
-        🖥️ Painel Web da Loja (Admin)
+        🖥️ Painel da Loja (Admin)
       </button>
     </div>
 
@@ -1617,9 +2104,371 @@
   </header>
 
   <!-- =========================================================================
+     MODO 0: APRESENTAÇÃO EXECUTIVA & VANTAGENS PARA A LOJA
+     ========================================================================= -->
+  <section class="stage-pitch active" id="stagePitch">
+    <!-- Hero Executivo -->
+    <div class="pitch-hero">
+      <div class="pitch-container">
+        <div class="pitch-hero-grid">
+          <div>
+            <div class="pitch-badge-top">
+              <span>🏗️</span> Proposta Estratégica • Olho d'Água das Flores &amp; Região
+            </div>
+            <h2>Transforme o <span>Armazém Home Center</span> no ecossistema digital da construção.</h2>
+            <p class="pitch-hero-lead">
+              Um aplicativo próprio que une <strong>Catálogo Regional de Profissionais</strong>, <strong>Clube de Fidelidade PRO</strong> e <strong>Central de Ofertas com Push</strong> — colocando o Armazém presente desde o momento em que o cliente planeja a obra até a finalização.
+            </p>
+            <div class="pitch-cta-row">
+              <button type="button" class="btn btn-primary" onclick="App.setPresenterMode('mobile')">
+                📱 Testar App Mobile ao Vivo
+              </button>
+              <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.22);" onclick="App.setPresenterMode('admin')">
+                🖥️ Ver Painel da Loja
+              </button>
+              <a href="#simuladorImpacto" class="btn btn-outline" style="background:transparent;color:#ffb870;border-color:rgba(255,126,0,0.45);">
+                📊 Simular Retorno
+              </a>
+            </div>
+          </div>
+
+          <div class="pitch-hero-stats">
+            <div class="pitch-hero-stat-item">
+              <div class="pitch-stat-ico">👷</div>
+              <div>
+                <strong>Atrai o cliente antes mesmo da compra</strong>
+                <p>Quem precisa de pedreiro, eletricista ou pintor em Olho d'Água das Flores e cidades vizinhas baixa o app gratuitamente.</p>
+              </div>
+            </div>
+            <div class="pitch-hero-stat-item">
+              <div class="pitch-stat-ico">🏆</div>
+              <div>
+                <strong>Fideliza quem decide onde comprar</strong>
+                <p>O profissional da obra indica a lista de materiais e acumula pontos no Clube PRO a cada compra no Armazém.</p>
+              </div>
+            </div>
+            <div class="pitch-hero-stat-item">
+              <div class="pitch-stat-ico">🔔</div>
+              <div>
+                <strong>Canal direto sem depender de algoritmo</strong>
+                <p>Envie promoções, cafés da manhã e ofertas semanais direto para a tela do celular sem pagar por alcance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Antes vs Depois -->
+    <div class="pitch-section">
+      <div class="pitch-container">
+        <div class="pitch-sec-head">
+          <div class="pitch-sec-tag">Por que ter um app próprio?</div>
+          <h3>O cenário hoje vs. o poder de ter o ecossistema do Armazém</h3>
+          <p>Mais do que um aplicativo institucional, a ferramenta resolve uma dor real de quem vai construir ou reformar e transforma isso em recorrência para a loja.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h4><span style="color:#b91c1c;">✕</span> Como funciona hoje (Sem o App)</h4>
+            <ul class="compare-list">
+              <li><span>•</span><span>O cliente pede indicação de pedreiro ou eletricista em grupos de WhatsApp e muitas vezes compra o material onde o profissional escolher — inclusive no concorrente.</span></li>
+              <li><span>•</span><span>Profissionais fiéis à loja não possuem um programa estruturado de pontos, metas e reconhecimento que os mantenha comprando sempre no Armazém.</span></li>
+              <li><span>•</span><span>Promoções dependem de redes sociais com alcance limitado ou anúncios pagos toda semana.</span></li>
+              <li><span>•</span><span>A loja não tem visibilidade organizada sobre quem está planejando obras na região nem quais serviços têm maior procura.</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card after">
+            <h4><span style="color:var(--orange-dark);">✓</span> Com o App Armazém Home Center</h4>
+            <ul class="compare-list">
+              <li><span>🔥</span><span><strong>Ponto de encontro regional:</strong> o cliente encontra profissionais avaliados de Olho d'Água das Flores, Santana do Ipanema, São José da Tapera, Carneiros e Monteirópolis dentro do app da loja.</span></li>
+              <li><span>🏆</span><span><strong>Clube Armazém PRO:</strong> pedreiros, pintores, eletricistas e encanadores acumulam pontos em cada compra, sobem de nível (Bronze a Diamante) e trocam por descontos e ferramentas.</span></li>
+              <li><span>📣</span><span><strong>Push gratuito e segmentado:</strong> disparo em 1 clique para avisar sobre Semana do Cimento, descontos exclusivos PRO ou eventos presenciais na loja.</span></li>
+              <li><span>📊</span><span><strong>Gestão em tempo real:</strong> painel web simples para aprovar profissionais, controlar pontos, destacar parceiros e acompanhar indicadores.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Grandes Vantagens Estratégicas -->
+    <div class="pitch-section alt">
+      <div class="pitch-container">
+        <div class="pitch-sec-head">
+          <div class="pitch-sec-tag">Vantagens Estratégicas</div>
+          <h3>6 motivos pelos quais essa ferramenta aumenta vendas e fortalece a marca</h3>
+          <p>Cada módulo do sistema foi pensado para gerar resultado comercial mensurável para o Armazém Home Center.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-num">💰</div>
+            <h4>1. Mais Recorrência e Ticket Médio</h4>
+            <p>Na construção civil, o profissional da obra influencia diretamente a escolha da loja. Recompensar esse profissional com pontos e benefícios cria preferência real pelo Armazém.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-num">📍</div>
+            <h4>2. Domínio Regional no Sertão</h4>
+            <p>Ao reunir prestadores verificados de Olho d'Água das Flores e cidades vizinhas, o aplicativo vira utilidade pública — ampliando a presença da marca em toda a região.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-num">📲</div>
+            <h4>3. Marketing Direto a Custo Zero</h4>
+            <p>Com a base instalada no celular do cliente, a loja não fica refém de algoritmos. Uma notificação Push chega direto na tela de bloqueio no dia da oferta.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-num">⭐</div>
+            <h4>4. Novas Fontes de Receita &amp; Parcerias</h4>
+            <p>O app permite oferecer <strong>Perfis Patrocinados</strong> no catálogo e campanhas em dobro co-patrocinadas por indústrias parceiras (tintas, cimentos, pisos e ferramentas).</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-num">📈</div>
+            <h4>5. Inteligência de Mercado Local</h4>
+            <p>O Painel Admin revela quais categorias recebem mais buscas, quais bairros estão em reforma, quais promoções geram mais cliques e quem são os maiores parceiros da loja.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-num">🛡️</div>
+            <h4>6. Confiança &amp; Autoridade de Marca</h4>
+            <p>O selo <em>Verificado pela Loja</em> (com validação cadastral) e as avaliações reais elevam a percepção de profissionalismo e colocam o Armazém à frente da concorrência.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ciclo Virtuoso em Canvas -->
+    <div class="pitch-section">
+      <div class="pitch-container">
+        <div class="flywheel-grid">
+          <div>
+            <div class="pitch-sec-tag">Efeito Bola de Neve</div>
+            <h3 style="font-size:clamp(22px,2.6vw,30px);font-weight:900;letter-spacing:-0.025em;line-height:1.18;margin-bottom:12px;">
+              Um ciclo que se retroalimenta todos os dias
+            </h3>
+            <p style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:18px;">
+              Diferente de um app comum de loja que o cliente só abre quando lembra, o <strong>Catálogo de Profissionais</strong> gera utilidade real e mantém o aplicativo instalado no celular — enquanto o <strong>Clube PRO</strong> converte essa movimentação em compras dentro do Armazém Home Center.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="card" style="display:flex;gap:12px;align-items:center;">
+                <strong style="width:28px;height:28px;border-radius:8px;background:var(--orange);color:#fff;display:grid;place-items:center;flex-shrink:0;">1</strong>
+                <div style="font-size:13px;"><strong>Cliente precisa reformar:</strong> baixa o app do Armazém para achar um profissional bem avaliado na sua cidade.</div>
+              </div>
+              <div class="card" style="display:flex;gap:12px;align-items:center;">
+                <strong style="width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;flex-shrink:0;">2</strong>
+                <div style="font-size:13px;"><strong>Profissional fecha mais obras:</strong> ganha visibilidade gratuita, pedidos no WhatsApp e valoriza a parceria com a loja.</div>
+              </div>
+              <div class="card" style="display:flex;gap:12px;align-items:center;">
+                <strong style="width:28px;height:28px;border-radius:8px;background:var(--orange);color:#fff;display:grid;place-items:center;flex-shrink:0;">3</strong>
+                <div style="font-size:13px;"><strong>Compra concentrada no Armazém:</strong> ao comprar ou indicar a loja, pontua no Clube PRO com QR Code / CPF no caixa.</div>
+              </div>
+              <div class="card" style="display:flex;gap:12px;align-items:center;">
+                <strong style="width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;flex-shrink:0;">4</strong>
+                <div style="font-size:13px;"><strong>Mais vendas e retenção:</strong> a loja ativa ofertas via Push, traz clientes de volta e atrai novos profissionais.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flywheel-canvas-wrap">
+            <canvas id="pitchFlywheelCanvas" height="390" style="width:100%;display:block;"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modelo Ganha-Ganha-Ganha -->
+    <div class="pitch-section alt">
+      <div class="pitch-container">
+        <div class="pitch-sec-head">
+          <div class="pitch-sec-tag">Modelo Ganha • Ganha • Ganha</div>
+          <h3>Valor claro para os três públicos do ecossistema</h3>
+          <p>O produto só gera adesão orgânica quando todo mundo percebe vantagem imediata ao usar.</p>
+        </div>
+
+        <div class="win-grid">
+          <div class="win-card">
+            <div class="win-card-top">
+              <span>🏪</span>
+              <h4>Para o Armazém Home Center</h4>
+            </div>
+            <ul>
+              <li>Aumento da fidelização e recorrência dos profissionais da construção.</li>
+              <li>Base própria de clientes e prestadores da região (ativo digital da loja).</li>
+              <li>Comunicação direta via Push para girar estoque e lotar campanhas.</li>
+              <li>Diferencial competitivo forte frente a qualquer concorrente regional.</li>
+              <li>Gestão simples via Painel Web sem burocracia operacional.</li>
+            </ul>
+          </div>
+
+          <div class="win-card">
+            <div class="win-card-top">
+              <span>👷</span>
+              <h4>Para o Profissional da Obra</h4>
+            </div>
+            <ul>
+              <li>Vitrine profissional com fotos de obras, serviços e contato direto no WhatsApp.</li>
+              <li>Mais pedidos de orçamento sem pagar comissão por serviço fechado.</li>
+              <li>Clube PRO com pontos que viram descontos, ferramentas e brindes reais.</li>
+              <li>Selo de verificação cadastral que transmite confiança para novos clientes.</li>
+              <li>Acesso antecipado a ofertas exclusivas e cafés da manhã / workshops.</li>
+            </ul>
+          </div>
+
+          <div class="win-card">
+            <div class="win-card-top">
+              <span>🏠</span>
+              <h4>Para o Cliente Final</h4>
+            </div>
+            <ul>
+              <li>Encontra pedreiros, eletricistas, encanadores e pintores em poucos toques.</li>
+              <li>Filtra por cidade, especialidade, disponibilidade e nota de avaliação.</li>
+              <li>Uso gratuito e livre, sem obrigação de participar do clube de pontos.</li>
+              <li>Acompanha as melhores ofertas semanais de materiais em um só lugar.</li>
+              <li>Mais segurança e praticidade do começo ao fim da reforma.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulador Interativo de Impacto -->
+    <div class="pitch-section" id="simuladorImpacto">
+      <div class="pitch-container">
+        <div class="pitch-sec-head">
+          <div class="pitch-sec-tag">Simulador para a Reunião</div>
+          <h3>Estime o impacto potencial no faturamento da loja</h3>
+          <p>Ajuste os controles abaixo junto com os gestores para visualizar cenários conservadores ou acelerados para Olho d'Água das Flores e região.</p>
+        </div>
+
+        <div class="roi-box">
+          <div>
+            <div class="roi-slider-group">
+              <div class="roi-slider-head">
+                <span>Profissionais ativos no Clube PRO</span>
+                <strong id="roiValPros">120 profissionais</strong>
+              </div>
+              <input type="range" class="roi-range" id="roiSliderPros" min="20" max="400" step="10" value="120" oninput="App.updateRoiCalc()">
+            </div>
+
+            <div class="roi-slider-group">
+              <div class="roi-slider-head">
+                <span>Compras médias influenciadas / mês por profissional</span>
+                <strong id="roiValTicket">R$ 4.500</strong>
+              </div>
+              <input type="range" class="roi-range" id="roiSliderTicket" min="1000" max="15000" step="500" value="4500" oninput="App.updateRoiCalc()">
+            </div>
+
+            <div class="roi-slider-group">
+              <div class="roi-slider-head">
+                <span>Clientes finais com o App na região</span>
+                <strong id="roiValClients">2.500 pessoas</strong>
+              </div>
+              <input type="range" class="roi-range" id="roiSliderClients" min="500" max="10000" step="250" value="2500" oninput="App.updateRoiCalc()">
+            </div>
+
+            <p style="font-size:11.5px;color:#9e9f98;margin-top:16px;line-height:1.5;">
+              * Simulação ilustrativa para apoio à decisão. Considera apenas compras diretas ou indicadas pelos profissionais engajados no programa.
+            </p>
+          </div>
+
+          <div class="roi-results-grid">
+            <div class="roi-kpi highlight">
+              <small>Potencial de Vendas Influenciadas / Mês</small>
+              <strong id="roiOutMonthly">R$ 540.000</strong>
+              <span id="roiOutYearly">Projeção em 12 meses: R$ 6.480.000 movimentados no ecossistema</span>
+            </div>
+            <div class="roi-kpi">
+              <small>Alcance Direto por Push</small>
+              <strong id="roiOutPush">2.620</strong>
+              <span>celulares impactados sem custo de anúncio</span>
+            </div>
+            <div class="roi-kpi">
+              <small>Pontos Gerados / Mês</small>
+              <strong id="roiOutPoints">54.000 pts</strong>
+              <span>reinvestidos em compras e retenção na própria loja</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roadmap em Fases -->
+    <div class="pitch-section alt">
+      <div class="pitch-container">
+        <div class="pitch-sec-head">
+          <div class="pitch-sec-tag">Implantação Inteligente</div>
+          <h3>Evolução em fases: começo enxuto, resultado rápido</h3>
+          <p>Não é preciso esperar um projeto gigante para colher valor. O lançamento acontece em etapas organizadas.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-card f1">
+            <span class="roadmap-pill">FASE 1 • LANÇAMENTO (MVP)</span>
+            <h4>Base Completa no Ar</h4>
+            <p>App Mobile (Android e iOS) + Catálogo de Profissionais + Clube Armazém PRO (pontuação via QR Code/CPF) + Central de Ofertas &amp; Push + Painel Web Administrativo.</p>
+          </div>
+          <div class="roadmap-card">
+            <span class="roadmap-pill">FASE 2 • TRAÇÃO REGIONAL</span>
+            <h4>Campanhas &amp; Monetização</h4>
+            <p>Ações de Pontos em Dobro com marcas parceiras, planos de Destaque Patrocinado no catálogo, indicação premiada entre profissionais e check-in em eventos na loja.</p>
+          </div>
+          <div class="roadmap-card">
+            <span class="roadmap-pill">FASE 3 • ESCALA</span>
+            <h4>Integração &amp; Orçamento Rápido</h4>
+            <p>Integração automática com o caixa/ERP da loja para crédito instantâneo de pontos, envio de lista de materiais pelo app e benefícios personalizados por perfil de obra.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Roteiro Rápido de Demonstração -->
+    <div class="pitch-section">
+      <div class="pitch-container">
+        <div class="pitch-sec-head">
+          <div class="pitch-sec-tag">Navegue pelo Protótipo Agora</div>
+          <h3>Escolha uma jornada para demonstrar ao vivo</h3>
+          <p>Clique em qualquer fluxo abaixo para abrir o protótipo interativo exatamente na tela desejada.</p>
+        </div>
+
+        <div class="demo-jump-grid">
+          <button type="button" class="demo-jump-btn" onclick="App.runDemoFlow('A')">
+            <span>👷</span>
+            <strong>Fluxo A — Catálogo</strong>
+            <small>Buscar pedreiro, ver selo verificado, fotos e pedir orçamento.</small>
+          </button>
+          <button type="button" class="demo-jump-btn" onclick="App.runDemoFlow('B')">
+            <span>🏆</span>
+            <strong>Fluxo B — Clube PRO</strong>
+            <small>Cartão Ouro animado, QR do caixa, extrato e resgate de cupom.</small>
+          </button>
+          <button type="button" class="demo-jump-btn" onclick="App.runDemoFlow('C')">
+            <span>🏷️</span>
+            <strong>Fluxo C — Ofertas</strong>
+            <small>Campanhas semanais, exclusivas PRO e ativação de oferta.</small>
+          </button>
+          <button type="button" class="demo-jump-btn" onclick="App.runDemoFlow('E')">
+            <span>📝</span>
+            <strong>Fluxo E — Cadastro</strong>
+            <small>Profissional se cadastra e entra na fila de aprovação da loja.</small>
+          </button>
+          <button type="button" class="demo-jump-btn" onclick="App.setPresenterMode('admin')">
+            <span>🖥️</span>
+            <strong>Fluxo F — Painel Admin</strong>
+            <small>Aprovar cadastros, ver gráficos, creditar pontos e enviar Push.</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
      MODO 1: APP MOBILE + ROTEIRO INTERATIVO DE APRESENTAÇÃO
      ========================================================================= -->
-  <section class="stage-mobile" id="stageMobile">
+  <section class="stage-mobile" id="stageMobile" style="display:none;">
 
     <!-- Roteiro Lateral para Apresentação ao Cliente (Desktop) -->
     <aside class="pitch-panel">
@@ -1820,7 +2669,7 @@
   ];
 
   const state = {
-    presenterMode: 'mobile', // 'mobile' | 'admin'
+    presenterMode: 'pitch', // 'pitch' | 'mobile' | 'admin'
     adminTab: 'dash',
     userRole: 'pro', // 'pro' | 'client'
     currentTab: 'home',
@@ -2501,6 +3350,114 @@
         ctx.closePath();
       }
 
+      function drawPitchFlywheelCanvas(canvas) {
+        if (!canvas) return;
+        const w = canvas.parentElement.clientWidth ? canvas.parentElement.clientWidth - 36 : 440;
+        const h = 390;
+        const ctx = setupCanvas(canvas, w, h);
+
+        ctx.fillStyle = '#181917';
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const orbitR = Math.min(w, h) * 0.31;
+
+        const radGrad = ctx.createRadialGradient(cx, cy, 12, cx, cy, orbitR + 60);
+        radGrad.addColorStop(0, 'rgba(255, 126, 0, 0.28)');
+        radGrad.addColorStop(0.65, 'rgba(255, 126, 0, 0.05)');
+        radGrad.addColorStop(1, 'rgba(255, 126, 0, 0)');
+        ctx.fillStyle = radGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, orbitR, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 126, 0, 0.45)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([7, 7]);
+        ctx.stroke();
+        ctx.restore();
+
+        [-Math.PI / 4, Math.PI / 4, 3 * Math.PI / 4, -3 * Math.PI / 4].forEach(ang => {
+          const ax = cx + Math.cos(ang) * orbitR;
+          const ay = cy + Math.sin(ang) * orbitR;
+          ctx.save();
+          ctx.translate(ax, ay);
+          ctx.rotate(ang + Math.PI / 2);
+          ctx.fillStyle = '#ff7e00';
+          ctx.beginPath();
+          ctx.moveTo(7, 0);
+          ctx.lineTo(-5, -5);
+          ctx.lineTo(-5, 5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        });
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+        ctx.fillStyle = '#232420';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ff7e00';
+        ctx.stroke();
+
+        ctx.fillStyle = '#ff7e00';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 26);
+        ctx.lineTo(cx + 20, cy + 7);
+        ctx.lineTo(cx - 20, cy + 7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#232420';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 11);
+        ctx.lineTo(cx + 8, cy + 4);
+        ctx.lineTo(cx - 8, cy + 4);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fff';
+        ctx.font = '800 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ARMAZÉM APP', cx, cy + 25);
+
+        const nodes = [
+          { ang: -Math.PI / 2, title: '1. Cliente Busca', sub: 'Encontra profissional', color: '#ff7e00' },
+          { ang: 0, title: '2. Fecha Obra', sub: 'Profissional cresce', color: '#fbbf24' },
+          { ang: Math.PI / 2, title: '3. Pontua PRO', sub: 'Compra no Armazém', color: '#22c55e' },
+          { ang: Math.PI, title: '4. Push & Ofertas', sub: 'Retém e vende mais', color: '#60a5fa' }
+        ];
+
+        const boxW = Math.min(138, w * 0.34);
+        const boxH = 54;
+
+        nodes.forEach(n => {
+          const nx = cx + Math.cos(n.ang) * (orbitR + 18);
+          const ny = cy + Math.sin(n.ang) * (orbitR + 14);
+          const bx = Math.max(10, Math.min(w - boxW - 10, nx - boxW / 2));
+          const by = Math.max(10, Math.min(h - boxH - 10, ny - boxH / 2));
+
+          ctx.fillStyle = '#262723';
+          roundRect(ctx, bx, by, boxW, boxH, 12);
+          ctx.fill();
+          ctx.strokeStyle = n.color;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          ctx.fillStyle = '#fff';
+          ctx.font = '800 11.5px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(n.title, bx + boxW / 2, by + 23);
+
+          ctx.fillStyle = '#b9bab2';
+          ctx.font = '600 10.5px Inter, sans-serif';
+          ctx.fillText(n.sub, bx + boxW / 2, by + 40);
+        });
+        ctx.textAlign = 'left';
+      }
+
       /* =========================================================================
          RENDERIZAÇÃO DAS TELAS DO APP MOBILE
          ========================================================================= */
@@ -2510,6 +3467,16 @@
           setInterval(() => this.updateClock(), 20000);
           this.renderMobile();
           this.renderAdmin();
+          this.updateRoiCalc();
+          requestAnimationFrame(() => drawPitchFlywheelCanvas(document.getElementById('pitchFlywheelCanvas')));
+          window.addEventListener('resize', () => {
+            if (state.presenterMode === 'pitch') {
+              drawPitchFlywheelCanvas(document.getElementById('pitchFlywheelCanvas'));
+            } else if (state.presenterMode === 'admin' && state.adminTab === 'dash') {
+              drawAdminPointsChart(document.getElementById('adminPointsChart'));
+              drawAdminCategoriesChart(document.getElementById('adminCatsChart'));
+            }
+          });
         },
 
         updateClock() {
@@ -2521,15 +3488,42 @@
 
         setPresenterMode(mode) {
           state.presenterMode = mode;
-          document.getElementById('modeBtnMobile').classList.toggle('active', mode === 'mobile');
-          document.getElementById('modeBtnAdmin').classList.toggle('active', mode === 'admin');
+          document.getElementById('modeBtnPitch')?.classList.toggle('active', mode === 'pitch');
+          document.getElementById('modeBtnMobile')?.classList.toggle('active', mode === 'mobile');
+          document.getElementById('modeBtnAdmin')?.classList.toggle('active', mode === 'admin');
+          document.getElementById('stagePitch')?.classList.toggle('active', mode === 'pitch');
           document.getElementById('stageMobile').style.display = mode === 'mobile' ? 'flex' : 'none';
           document.getElementById('stageAdmin').classList.toggle('active', mode === 'admin');
-          if (mode === 'admin') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (mode === 'pitch') {
+            requestAnimationFrame(() => drawPitchFlywheelCanvas(document.getElementById('pitchFlywheelCanvas')));
+          } else if (mode === 'admin') {
             this.renderAdmin();
           } else {
             this.renderMobile();
           }
+        },
+
+        updateRoiCalc() {
+          const pros = parseInt(document.getElementById('roiSliderPros')?.value || '120', 10);
+          const ticket = parseInt(document.getElementById('roiSliderTicket')?.value || '4500', 10);
+          const clients = parseInt(document.getElementById('roiSliderClients')?.value || '2500', 10);
+
+          const monthly = pros * ticket;
+          const yearly = monthly * 12;
+          const pushReach = pros + clients;
+          const monthlyPts = Math.round(monthly / 10);
+
+          const fmtBRL = (n) => 'R$ ' + n.toLocaleString('pt-BR');
+          const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+          setTxt('roiValPros', `${pros} profissionais`);
+          setTxt('roiValTicket', fmtBRL(ticket));
+          setTxt('roiValClients', `${clients.toLocaleString('pt-BR')} pessoas`);
+          setTxt('roiOutMonthly', fmtBRL(monthly));
+          setTxt('roiOutYearly', `Projeção em 12 meses: ${fmtBRL(yearly)} movimentados no ecossistema`);
+          setTxt('roiOutPush', pushReach.toLocaleString('pt-BR'));
+          setTxt('roiOutPoints', `${monthlyPts.toLocaleString('pt-BR')} pts`);
         },
 
         setUserRole(role) {
